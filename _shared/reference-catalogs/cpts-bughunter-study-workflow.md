@@ -1,6 +1,6 @@
 # HTB CPTS Study Workflow with Claude-BugHunter
 
-A practical study workflow for incorporating `Claude-BugHunter/` and AI coaching into your **Hack The Box CPTS (Certified Penetration Testing Specialist)** preparation—without building AI crutches that hurt you on the 10-day exam.
+A practical study workflow for incorporating `Claude-BugHunter/` and AI coaching into your **Hack The Box CPTS (Certified Penetration Testing Specialist)** preparation without building AI crutches that hurt you on the 10-day exam.
 
 > **Related guide:** See [claude-bughunter-pentest-skills.md](claude-bughunter-pentest-skills.md) for the full categorized reference of all 74 curated skills.
 
@@ -8,11 +8,11 @@ A practical study workflow for incorporating `Claude-BugHunter/` and AI coaching
 
 ## 1. Core Study Philosophy & Exam-Readiness Guardrails
 
-On the CPTS exam, you have 10 days to compromise an enterprise-like network and deliver a commercial-grade penetration test report—**with no AI autopilot**. Your goal here is to use the AI + `Claude-BugHunter` skills as a **Socratic coach and methodology partner**, not a solver.
+On the CPTS exam, you have 10 days to compromise an enterprise-like network and deliver a commercial-grade penetration test report, **with no AI autopilot**. Your goal here is to use the AI + `Claude-BugHunter` skills as a **Socratic coach and methodology partner**, not a solver.
 
 ### The 5 Anti-Crutch Rules
 1. **20-Minute Struggle Timer:** Never ask the AI for a hint until you have actively enumerated, read errors, and tested hypotheses for at least 20 minutes on your own.
-2. **You Run Every Command:** Never let the agent run exploits against your lab box for you. Ask for concepts, flag explanations, or tiered hints—then type and execute the commands yourself.
+2. **You Run Every Command:** Never let the agent run exploits against your lab box for you. Ask for concepts, flag explanations, or tiered hints, then type and execute the commands yourself.
 3. **Tiered Hints Only (L1 → L2 → L3):**
    - **Level 1 (Nudge):** "Which service, endpoint, or behavior am I overlooking?"
    - **Level 2 (Concept/Direction):** "What vulnerability class or technique should I research here?"
@@ -59,7 +59,7 @@ Rules for this session:
 
 **Prompts:**
 - **Reviewing your initial recon (no spoilers):**
-  > "Using `web2-recon` and `bb-methodology`, review my initial recon output below (`nmap` + `httpx` + vhost/dir scan). Don't tell me what the vulnerability is—just tell me: (1) what enumeration steps I missed, (2) which 2–3 surfaces I should inspect first and why, and (3) what signals I should look for next."
+  > "Using `web2-recon` and `bb-methodology`, review my initial recon output below (`nmap` + `httpx` + vhost/dir scan). Don't tell me what the vulnerability is; just tell me: (1) what enumeration steps I missed, (2) which 2–3 surfaces I should inspect first and why, and (3) what signals I should look for next."
 - **Learning a recon tool's flags:**
   > "From `web2-recon`, explain this command flag-by-flag: `katana -d 3 -jc -kf all -silent`. When should I use it on a CPTS web target vs. `ffuf`, and what noise should I filter out?"
 - **JS & source artifact review:**
@@ -68,7 +68,7 @@ Rules for this session:
 ---
 
 ### Phase 2: Vulnerability Assessment & Attack Surface Mapping
-- **When to use:** After recon, before firing random payloads—when you need to prioritize endpoints and form testable hypotheses.
+- **When to use:** After recon, before firing random payloads, when you need to prioritize endpoints and form testable hypotheses.
 - **Claude-BugHunter skills:** `bb-methodology`, `redteam-mindset`, `hunt-spa-api`, `hunt-shadow-api`, `hunt-tls-network`.
 
 **Prompts:**
@@ -101,7 +101,7 @@ Rules for this session:
 
 **Prompts:**
 - **Structured local enum review:**
-  > "I have a low-priv [Linux/Windows] shell. Here is my manual enumeration output (`id`, `sudo -l`, SUIDs, cron, services / `whoami /all`, privileges, unquoted paths). Don't point straight to the privesc—highlight 3 anomalies I should investigate and ask me why each could be risky."
+  > "I have a low-priv [Linux/Windows] shell. Here is my manual enumeration output (`id`, `sudo -l`, SUIDs, cron, services / `whoami /all`, privileges, unquoted paths). Don't point straight to the privesc; highlight 3 anomalies I should investigate and ask me why each could be risky."
 - **Understanding a Windows/Linux privilege conceptually:**
   > "Explain conceptually *why* [SeImpersonatePrivilege / writable systemd unit / PATH hijacking / capabilities] leads to privilege escalation, what preconditions must hold, and how I verify those preconditions manually."
 
@@ -115,7 +115,7 @@ Rules for this session:
 - **Pivoting mental model:**
   > "Here is my network topology: [Attacker IP → Pivot Host dual-homed IPs → Internal Subnet]. Walk me through the exact traffic flow for [Ligolo-ng / Chisel / SSH dynamic port forwarding] and quiz me on which side runs the listener vs. agent before I run any command."
 - **AD attack-path reasoning:**
-  > "From BloodHound / NetExec / Certipy, I found these relationships: [list user/group/ACL/template findings]. Don't tell me the attack command—help me trace the shortest privilege path and explain *why* each edge grants control."
+  > "From BloodHound / NetExec / Certipy, I found these relationships: [list user/group/ACL/template findings]. Don't tell me the attack command; help me trace the shortest privilege path and explain *why* each edge grants control."
 - **Credential reuse discipline:**
   > "I recovered [NTLM hash / cleartext creds / Kerberos ticket / SSH key]. Give me a systematic checklist of where and how to test reuse across an internal Windows/Linux network without causing account lockouts."
 
@@ -127,14 +127,14 @@ Rules for this session:
 
 **Prompts:**
 - **Validating impact & eliminating false positives:**
-  > "Run my finding through `triage-validation`'s 7-Question Gate and `exploit-completion`. Here is my request, response, and claimed impact: [paste]. Be strict—tell me what proof is missing to make this indisputable."
+  > "Run my finding through `triage-validation`'s 7-Question Gate and `exploit-completion`. Here is my request, response, and claimed impact: [paste]. Be strict: tell me what proof is missing to make this indisputable."
 - **Evidence hygiene check:**
   > "Using `evidence-hygiene`, review my PoC steps and screenshot plan. Am I missing any required context (exact URL, command, timestamp, diff, or redacted sensitive data)?"
 
 ---
 
 ### Phase 7: Commercial-Grade Reporting (CPTS Exam Core Skill)
-- **When to use:** After completing a box, Pro Lab, or CPTS practice engagement—turning raw notes into a client-ready report.
+- **When to use:** After completing a box, Pro Lab, or CPTS practice engagement, turning raw notes into a client-ready report.
 - **Claude-BugHunter skills:** `redteam-report-template`, `report-writing`, `evidence-hygiene`.
 
 **Prompts:**
@@ -191,7 +191,7 @@ Using `bb-methodology` and `redteam-mindset`, help me do a Post-Box Debrief:
 | HTB CPTS Academy Module | Matching `Claude-BugHunter` Skills | Study Notes |
 |---|---|---|
 | **Penetration Testing Process** | `bb-methodology`, `redteam-mindset` | Compare structured pentest phases with non-linear hunting. |
-| **Information Gathering — Web Edition** | `web2-recon`, `osint-methodology`, `hunt-source-leak`, `hunt-subdomain` | Learn modern CLI pipelines (`httpx`, `katana`, `gau`, JS mining). |
+| **Information Gathering - Web Edition** | `web2-recon`, `osint-methodology`, `hunt-source-leak`, `hunt-subdomain` | Learn modern CLI pipelines (`httpx`, `katana`, `gau`, JS mining). |
 | **Footprinting** | `hunt-tls-network`, `hunt-ntlm-info`, `recon-scope-triage` | Great for DNS/TLS/NTLM info disclosure; use HTB notes for SMB/SNMP/SMTP/NFS. |
 | **Attacking Web Apps with Ffuf** | `web2-recon`, `hunt-spa-api`, `hunt-shadow-api` | Extends fuzzing into hidden API routes and legacy versions. |
 | **Login Brute Forcing** | `hunt-brute-force`, `hunt-captcha-bypass`, `hunt-forgot-password` | Covers rate-limit bypasses, lockouts, and user enumeration. |

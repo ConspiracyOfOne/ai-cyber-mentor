@@ -27,11 +27,11 @@
 ## 5. Playbook Evolution Proposals (Select to Execute)
 
 ### A. Methodology Updates (`02_methodology-builder`)
-- [ ] Target file: `<Methodology Name>.md` — Add/update `<Section / TTP / IF->THEN rule>`
+- [ ] Target file: `<Methodology Name>.md` | Add/update `<Section / TTP / IF->THEN rule>`
 
 ### B. Cheat Sheet Updates (`03_cheatsheet-builder`)
-- [ ] Create / Update: `<Cheat Sheet Name>.md` — Add `<Tool / Command / OPSEC note>`
+- [ ] Create / Update: `<Cheat Sheet Name>.md` | Add `<Tool / Command / OPSEC note>`
 
 ### C. Write-up & Commercial Report Readiness (`04_writeup-assistant`)
-- [ ] All screenshots & sanitized outputs saved in `artifacts/`
-- [ ] Generate paired `walkthrough.md` + `pentest-report.md` -> PDF (`--theme corporate-classic`)
+- [ ] All screenshots & sanitized outputs saved in `artifacts/`, with `Severity Rationale` and `Test Boundary` noted
+- [ ] Generate paired `walkthrough.md` + `pentest-report.md` -> lint with `_tools/check_writing.py` -> render PDF (`--theme executive-modern` or `--theme executive-dark`)

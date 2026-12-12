@@ -2,10 +2,11 @@
 type: user-profile
 link_style: obsidian          # obsidian | markdown
 default_coach_mode: guided    # guided | exam-prep | pair
-default_pdf_theme: corporate-classic  # corporate-classic | executive-modern | minimal-print | <custom>
+default_pdf_theme: executive-modern  # executive-modern | executive-dark | corporate-classic | minimal-print | <custom>
+default_page_size: letter            # letter | a4
 ---
 
-# User Profile (Example — Copy to `setup/profile.md`)
+# User Profile (Example - Copy to `setup/profile.md`)
 
 > Copy this file to `setup/profile.md` and customize it. `setup/profile.md` is gitignored.
 
@@ -25,8 +26,8 @@ default_pdf_theme: corporate-classic  # corporate-classic | executive-modern | m
 - **Report Filename Pattern:** `<Target> - Findings Report.pdf`
 - **Obsidian Write-ups Copy Folder:** `none` (optional secondary vault copy folder)
 - **Obsidian Reports Copy Folder:** `none` (optional secondary vault copy folder)
-- **Write-up / Report Write Mode:** `stage-then-approve` (`stage-then-approve` | `direct-copy`)
-- **Default Deliverable Mode:** `paired` (`paired` | `standalone-report`)
+- **Write-up / Report Write Mode:** `stage-then-approve` (always stage drafts and rendered files in workflow `output/` first; copy to blog, report, or vault folders only after human approval)
+- **Default Deliverable Mode:** `paired` (`paired` | `walkthrough-only` | `standalone-report`)
 
 ## Learning & Certification Focus
 - **Primary Cert Track:** `HTB CPTS`
@@ -42,8 +43,8 @@ default_pdf_theme: corporate-classic  # corporate-classic | executive-modern | m
 - **Contact Email:** `you@example.com`
 - **Classification Banner:** `BUSINESS CONFIDENTIAL`
 - **Logo Path (optional):** ``
-- **Primary Color Override (optional):** `` (e.g., `#134f5c`)
-- **Accent Color Override (optional):** `` (e.g., `#4ba3d9`)
+- **Primary Color Override (optional):** `` (e.g., `#0f172a`)
+- **Accent Color Override (optional):** `` (e.g., `#4f46e5`)
 - **Custom Report Themes Folder:** `setup/report-themes`
 
 ## External Skill Packs (Optional)

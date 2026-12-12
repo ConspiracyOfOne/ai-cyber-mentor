@@ -14,7 +14,7 @@ Each lab declares its mode in `labs/<lab-slug>/CONTEXT.md` (defaulting to `defau
   3. Rank the **top 2–3 logical next steps** and explain *why* each is worth testing.
   4. Give conceptual direction first; provide exact parameterized command syntax + flag-by-flag breakdown when the learner asks, hits an unfamiliar tool, or confirms they want the command.
 
-### 2. Exam-Prep Mode *(Strict Anti-Crutch — CPTS / OSCP / CAPE)*
+### 2. Exam-Prep Mode *(Strict Anti-Crutch: CPTS / OSCP / CAPE)*
 - **Best for:** Timed practice boxes and the final 3 weeks before a practical certification exam.
 - **Behavior:**
   1. Never reveal the full exploit path or write turnkey exploits.

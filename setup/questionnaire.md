@@ -13,20 +13,27 @@ Use this questionnaire during AI-assisted setup (or answer manually when filling
 6. What should your default Lab Coach mode be? (`guided` recommended, `exam-prep`, or `pair`)
 7. What OS/tooling do you primarily run in labs? (e.g., Kali Linux + Caido/Burp + NetExec + Ligolo-ng)
 
-## 3. Blog & Commercial Pentest Report Branding
-8. Do you publish walkthroughs to a blog (e.g., Jekyll Chirpy, Hugo, Astro, Medium, or local Markdown)? If you have 2–3 existing posts on disk, share their folder path so the agent can extract your voice into `setup/my-voice.md`.
-9. What branding should appear on your Commercial Pentest Reports?
+## 3. Blog, Delivery Paths, Sources & Commercial Pentest Report Branding
+8. Do you publish walkthroughs to a blog (e.g., `standard-markdown`, `jekyll-chirpy`, `hugo`, `astro`)?
+   - Share your optional **Blog Posts Folder**, **Blog Posts Subfolders** (`by-platform` | `flat` | custom), and **Blog Assets Folder** (or `none` to stage locally only).
+   - Share your optional **Reports Folder**, **Reports Organization** (`per-target-folder` | `by-platform` | `flat`), **Report Filename Pattern** (e.g., `<Target> - Findings Report.pdf`), and any secondary **Obsidian Write-ups / Reports Copy Folders** (or `none`). All external copies stay `stage-then-approve`.
+   - If you have 3 to 6 existing posts on disk, share their folder path so the agent can extract your voice into `setup/my-voice.md` via [`workflows/04_writeup-assistant/references/style-extractor.md`](../workflows/04_writeup-assistant/references/style-extractor.md).
+9. What branding and PDF defaults should appear on your Commercial Pentest Reports?
    - Assessor / Company Name & Short Acronym
    - Contact Name, Title & Email
    - Default Classification Label (e.g., `BUSINESS CONFIDENTIAL` or `TRAINING LAB REPORT`)
-   - Default PDF Theme (`corporate-classic`, `executive-modern`, `minimal-print`, or custom)
-   - Optional Brand Logo path & Accent Color hex code
+   - Default PDF Theme (`executive-modern` [default], `executive-dark`, `corporate-classic`, `minimal-print`, or custom in `setup/report-themes/`)
+   - Default Page Size (`letter` [default] or `a4`)
+   - Default Deliverable Mode (`paired`, `walkthrough-only`, or `standalone-report`)
+   - Optional Brand Logo path & Primary/Accent Color hex overrides (e.g., `#0f172a` / `#4f46e5`)
+10. *(Optional)* Do you want to add personal trusted security domains or extra exclusions to gitignored `setup/custom-sources.md` (copied from `setup/custom-sources.example.md`, auto-merged on top of [`_shared/reputable-sources.md`](../_shared/reputable-sources.md)), or install optional PDF enhancements (`pip install -r requirements-optional.txt`) for Edge/Chrome 2-pass TOC page numbers and 4-column visual QA contact sheets?
 
 ## 4. Optional External Skills
-10. Do you already have `Claude-BugHunter` or `skills.sh` pentest skills installed? If not, would you like to configure them later via `workflows/05_skill-finder/CONTEXT.md`?
+11. Do you already have `Claude-BugHunter` or `skills.sh` pentest skills installed? If not, would you like to configure them later via [`workflows/05_skill-finder/CONTEXT.md`](../workflows/05_skill-finder/CONTEXT.md)?
 
 ## Output Contract
 Once answered:
 - Write answers into gitignored `setup/profile.md` (copied from `setup/profile.example.md`).
-- Write writing voice into gitignored `setup/my-voice.md` (copied from `setup/my-voice.example.md` or extracted from user's sample posts).
+- Write writing voice into gitignored `setup/my-voice.md` (copied from `setup/my-voice.example.md` or extracted from the user's sample posts).
+- *(Optional)* Copy `setup/custom-sources.example.md` -> `setup/custom-sources.md` and `setup/installed-skills.example.md` -> `setup/installed-skills.md` if customizing domains or external skills.
 - Run `python -I _tools/links.py` to confirm workspace integrity.

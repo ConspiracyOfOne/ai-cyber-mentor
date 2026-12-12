@@ -31,4 +31,7 @@ After initial enumeration, rank your top 3 hypotheses before running exploits:
 -
 
 ## 4. Candidate Findings for Pentest Report
-1. **Finding 001 (<Severity>):** `<Title>` — Proof artifact: `artifacts/<file>`
+1. **Finding 001 (<Severity>):** `<Title>` | Proof artifact: `artifacts/<file>` | **Severity Rationale:** `<Why this rating fits>` | **Test Boundary:** `<What was demonstrated vs. not tested>`
+
+## 5. Concepts, ACLs & CVEs to Research (for Walkthrough)
+- `<e.g., Kerberoasting, GenericAll, AD CS ESC1, CVE-XXXX-XXXXX>`

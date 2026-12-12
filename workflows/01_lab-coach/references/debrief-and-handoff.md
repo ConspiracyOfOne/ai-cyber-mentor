@@ -14,4 +14,4 @@ Run this protocol at the end of every completed lab to turn experience into dura
 5. **Actionable Handoff Proposals:**
    - **Methodology Updates (`02_methodology-builder`):** Exact target methodology file(s) and which new TTPs, checklists, or `IF -> THEN` cues should be added or refined.
    - **Cheat Sheet Updates (`03_cheatsheet-builder`):** Exact new cheat sheets to create or existing cheat sheets to enrich with newly learned commands/flags/troubleshooting tips.
-   - **Write-up & Report Readiness (`04_writeup-assistant`):** Checklist of findings (with provisional severities) and whether all required screenshots/logs are captured in `labs/<lab-slug>/artifacts/`.
+   - **Write-up & Report Readiness (`04_writeup-assistant`):** Checklist of findings (with provisional severities, `Severity Rationale`, and `Test Boundary`), confirmation that screenshots/logs are saved and redaction-ready in `labs/<lab-slug>/artifacts/`, and a quick list of CVEs/attack techniques to research via `_shared/reputable-sources.md` during walkthrough drafting.

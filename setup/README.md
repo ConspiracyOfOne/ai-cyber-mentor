@@ -1,6 +1,6 @@
-# Setup Guide — ai-cyber-mentor
+# Setup Guide - ai-cyber-mentor
 
-Configure your personal Obsidian vault paths, coaching defaults, branding, and writing voice once. Both `setup/profile.md` and `setup/my-voice.md` are **gitignored**, so this repository stays clean and safe to publish or update via Git.
+Configure your personal Obsidian vault paths, coaching defaults, report branding, and writing voice once. `setup/profile.md`, `setup/my-voice.md`, `setup/custom-sources.md`, `setup/installed-skills.md`, and `setup/report-themes/` are **gitignored**, so this repository stays clean and safe to publish or update via Git.
 
 ## Installation Modes
 
@@ -12,24 +12,32 @@ Configure your personal Obsidian vault paths, coaching defaults, branding, and w
 Open your CLI coding agent (Claude Code, Codex CLI, Gemini CLI, Antigravity, OpenCode, etc.) inside `ai-cyber-mentor` and paste:
 
 ```text
-Read AGENTS.md and setup/questionnaire.md. Interview me through the setup questions, create my gitignored setup/profile.md from setup/profile.example.md, and either copy setup/my-voice.example.md or extract my writing style from my sample blog posts into setup/my-voice.md. When finished, run python -I _tools/links.py and report any issues.
+Read AGENTS.md and setup/questionnaire.md. Interview me through the setup questions, create my gitignored setup/profile.md from setup/profile.example.md, and either copy setup/my-voice.example.md or extract my writing style from 3 to 6 of my sample blog posts into setup/my-voice.md. When finished, run python -I _tools/links.py and report any issues.
 ```
 
 ## Option 2: Manual Setup
 
 1. Copy the starter files:
-   - `setup/profile.example.md` → `setup/profile.md`
-   - `setup/my-voice.example.md` → `setup/my-voice.md`
+   - `setup/profile.example.md` -> `setup/profile.md`
+   - `setup/my-voice.example.md` -> `setup/my-voice.md`
 2. Open `setup/profile.md` and fill in:
    - Your **Obsidian vault root** and folders for **Methodologies** and **Cheat Sheets**
    - `link_style`: `obsidian` (`[[Note Name]]`) or `markdown` (`[Note Name]({relative/path}.md)`)
+   - Your optional **blog and report delivery folders** (`Blog Posts Folder`, `Blog Posts Subfolders`, `Blog Assets Folder`, `Blog Framework`, `Reports Folder`, `Reports Organization`, `Report Filename Pattern`, and optional Obsidian copy folders; all `stage-then-approve`)
    - Your **default coaching mode** (`guided`, `exam-prep`, or `pair`) and active **cert track**
-   - Your **PDF report branding** (assessor/company name, acronym, contact email, default theme, classification banner)
-3. Open `setup/my-voice.md` and customize your blog walkthrough tone, frontmatter schema, and section flow.
-4. *(Optional)* Install external pentest skills if desired — see [_shared/skill-routing.md](../_shared/skill-routing.md) or run `workflows/05_skill-finder/CONTEXT.md`.
-5. *(Optional)* Verify workspace links and scripts:
+   - Your **PDF report defaults**: `default_pdf_theme` (`executive-modern` [default], `executive-dark`, `corporate-classic`, `minimal-print`, or a custom theme in `setup/report-themes/`), `default_page_size` (`letter` or `a4`), branding (assessor/org name, acronym, contact email, classification banner), and optional logo/color overrides
+3. Open `setup/my-voice.md` and customize your blog walkthrough tone, frontmatter schema, `Command Breakdown:` conventions, and section flow (or run [`workflows/04_writeup-assistant/references/style-extractor.md`](../workflows/04_writeup-assistant/references/style-extractor.md) on 3 to 6 existing posts).
+4. *(Optional)* Copy `setup/custom-sources.example.md` -> gitignored `setup/custom-sources.md` to add personal trusted security research domains or extra exclusions (automatically merged by `_tools/check_writing.py` on top of [`_shared/reputable-sources.md`](../_shared/reputable-sources.md)).
+5. *(Optional)* Install optional Python PDF enhancements for Edge/Chrome 2-pass TOC page numbers and 4-column visual QA contact sheets:
+   ```bash
+   pip install -r requirements-optional.txt
+   ```
+   *(Not required: `_tools/render_report.py`, `_tools/check_writing.py`, `_tools/links.py`, and `_tools/index.py` all run zero-dependency on Python 3 stdlib by default.)*
+6. *(Optional)* Install external pentest skills if desired. See [_shared/skill-routing.md](../_shared/skill-routing.md) or run [`workflows/05_skill-finder/CONTEXT.md`](../workflows/05_skill-finder/CONTEXT.md) (approved installs are logged in gitignored `setup/installed-skills.md`).
+7. *(Optional)* Verify workspace links and scripts:
    ```bash
    python -I _tools/links.py
+   python _tools/render_report.py --list-themes
    ```
 
 ## CLI Agent Compatibility Notes

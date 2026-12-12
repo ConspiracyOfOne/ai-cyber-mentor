@@ -36,7 +36,7 @@ Organize commands into logical `##` groups (`## Passive`, `## Active`, `## From 
 Each command entry (`### <Tool> - <Specific Action>`) includes:
 1. **1-line purpose** explaining when to pick this variant.
 2. **Fenced code block** with language tag (`bash`, `powershell`, `cmd`, `sql`, `http`) and consistent `<UPPER_SNAKE_PLACEHOLDERS>` (`<TARGET_IP>`, `<DOMAIN>`, `<USER>`, `<PASS>`, `<INTERFACE>`, `<OUTPUT>`).
-3. **Key Flag Breakdown** (bullet list for non-obvious flags—skip trivial ones).
+3. **Key Flag Breakdown** (bullet list for non-obvious flags; skip trivial ones).
 4. **Expected Signal / Output** (1 line: what proves it worked, or what common error means).
 
 ### 5. `# Troubleshooting & OPSEC` + `---` *(Optional, recommended for AD/Red Team/Pivoting)*
@@ -44,6 +44,7 @@ Each command entry (`### <Tool> - <Specific Action>`) includes:
 - Noise/detection notes (e.g., Event IDs, loud vs. quiet alternatives).
 
 ## Quality Rules
-- Never leave hardcoded lab IPs/credentials in cheat sheet commands unless explicitly marked as an illustrative example—always parameterize with `<PLACEHOLDERS>`.
+- Never leave hardcoded lab IPs/credentials in cheat sheet commands unless explicitly marked as an illustrative example; always parameterize with `<PLACEHOLDERS>`.
+- Follow **Register B (ASD-STE100)** of [`anti-slop-guide.md`](anti-slop-guide.md) (<=20-word bullets, consistent technical terms, zero em-dashes or AI filler) and run `python -I _tools/check_writing.py <staged-note.md> --mode reference` before requesting vault write approval.
 - When updating an existing cheat sheet, deduplicate overlapping commands and preserve the user's preferred tool choices.
 - Always link back to the parent methodology note in frontmatter (`methodology:`).

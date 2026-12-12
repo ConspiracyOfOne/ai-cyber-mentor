@@ -1,6 +1,6 @@
 # 02_methodology-builder - build and evolve methodology notes
 
-One job: create new checklist-driven methodology notes or cleanly update existing ones from a topic, lab debrief, or external write-up—staged for approval before writing to the user's Obsidian vault.
+One job: create new checklist-driven methodology notes or cleanly update existing ones from a topic, lab debrief, or external write-up, staged for approval before writing to the user's Obsidian vault.
 
 ## Inputs
 - Working (this run): user topic, external write-up, or `labs/<lab-slug>/debrief.md`
@@ -8,6 +8,7 @@ One job: create new checklist-driven methodology notes or cleanly update existin
 - Existing vault note (when modifying): target file inside the Methodologies folder configured in `setup/profile.md`
 - Reference (every run): `../../_shared/guardrails-and-scope.md`
 - Reference (every run): `../../_shared/methodology-standard.md`
+- Reference (every run): `../../_shared/anti-slop-guide.md`
 - Reference (every run): `../../_shared/cert-tracks.md`
 - Reference (every run): `references/merge-checklist.md`
 - Template (when creating new): `../../_templates/methodology.md`
@@ -16,11 +17,11 @@ Do NOT load: raw lab logs in `artifacts/`, `04_writeup-assistant/` references, o
 
 ## Process
 1. **Determine Mode (Create vs. Modify):** Check `setup/profile.md` for the Methodologies folder and `link_style` (`obsidian` or `markdown`). If modifying an existing methodology, read the current note in full first.
-2. **Draft or Merge:** Apply `_shared/methodology-standard.md` and `references/merge-checklist.md`:
+2. **Draft or Merge:** Apply `_shared/methodology-standard.md`, **Register B (ASD-STE100 Technical Precision)** from `_shared/anti-slop-guide.md` (short imperative steps <=20 words, zero em-dashes, zero AI clichés), and `references/merge-checklist.md`:
    - Organize by `# Phase` -> `## Technique` with bold `**Goal**:`, `**Prerequisites**:`, `**Resources**:`, checklist steps, optional `IF -> THEN` triggers, and `**Tools**:`.
-   - Keep full CLI syntax out of the methodology—link to matching cheat sheet notes under `**Resources**`.
+   - Keep full CLI syntax out of the methodology and link to matching cheat sheet notes under `**Resources**`.
    - If a technique needs a new cheat sheet that does not exist yet, flag it explicitly at the bottom of the staging summary.
-3. **Stage Output:** Save the complete new/updated Markdown file in `output/<methodology-slug>.md` along with a concise summary of changes (what was added, merged, or linked).
+3. **Stage & Lint Output:** Save the complete new/updated Markdown file in `output/<methodology-slug>.md`, run `python -I _tools/check_writing.py workflows/02_methodology-builder/output/<methodology-slug>.md --mode reference` (add `--strict` to escalate warnings), fix any defects, and present a concise summary of changes (what was added, merged, or linked).
 4. **Apply After Approval:** Only after the learner approves at the Check gate, write the staged file into the configured Obsidian vault path (preserving the exact filename).
 
 ## Outputs

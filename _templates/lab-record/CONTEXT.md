@@ -10,7 +10,7 @@ started: "YYYY-MM-DD"
 completed: ""
 ---
 
-# <Lab / Target Name> — Lab Record
+# <Lab / Target Name> - Lab Record
 
 - **Target IP / URL:** `<TARGET_IP / URL>`
 - **Scope / Authorization:** Authorized personal training lab environment
