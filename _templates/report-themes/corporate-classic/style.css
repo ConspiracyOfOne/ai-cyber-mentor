@@ -22,6 +22,8 @@
   --sev-info: #0070c0;
   --font-body: "Segoe UI", "Calibri", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Cascadia Code", "Consolas", "Fira Code", monospace;
+  --page-w: 8.5in;
+  --page-h: 11in;
 }
 
 @page {
@@ -44,7 +46,8 @@
 }
 
 @page :first {
-  @bottom-center { content: var(--footer-client, "Security Assessment") "\A" var(--footer-classification, "BUSINESS CONFIDENTIAL"); }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
 }
 
 * { box-sizing: border-box; }
@@ -62,14 +65,14 @@ body {
 }
 
 .report-container {
-  max-width: 8.5in;
+  max-width: var(--page-w, 8.5in);
   margin: 0 auto;
   padding: 0;
 }
 
 /* Cover Page */
 .cover-page {
-  min-height: 9.2in;
+  min-height: calc(var(--page-h, 11in) - 1.8in);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -165,6 +168,9 @@ body {
 .toc-item a {
   color: #111111;
   text-decoration: none;
+}
+
+.toc-label {
   flex-shrink: 0;
   max-width: 88%;
 }
@@ -173,6 +179,15 @@ body {
   flex: 1;
   border-bottom: 1px dotted #777777;
   margin: 0 0.4rem;
+}
+
+.toc-page-num,
+.toc-page:not(.toc-explicit) .toc-item a::after {
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #111111;
+  min-width: 1.4rem;
+  text-align: right;
 }
 
 /* Headings */
@@ -225,9 +240,9 @@ h4 {
   break-after: avoid;
 }
 
-p { margin: 0.45rem 0 0.65rem 0; }
+p { margin: 0.45rem 0 0.65rem 0; orphans: 3; widows: 3; }
 ul, ol { margin: 0.4rem 0 0.75rem 1.35rem; padding: 0; }
-li { margin: 0.22rem 0; }
+li { margin: 0.22rem 0; orphans: 3; widows: 3; }
 
 a { color: #0b63a8; text-decoration: underline; }
 
@@ -273,13 +288,17 @@ table {
   border-collapse: collapse;
   margin: 0.7rem 0 1.1rem 0;
   font-size: 9.8pt;
+  page-break-inside: auto;
 }
+
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; break-inside: avoid; }
 
 th, td {
   border: 1px solid var(--border-color);
   padding: 0.45rem 0.6rem;
   vertical-align: top;
-  word-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 thead th {
@@ -336,13 +355,18 @@ pre {
   break-inside: avoid;
 }
 
+.code-frame.tall pre {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
 pre code {
   background: none;
   padding: 0;
 }
 
 /* Screenshots & Figures */
-figure, .figure-block {
+figure {
   margin: 0.8rem auto 1rem auto;
   text-align: center;
   page-break-inside: avoid;
@@ -364,6 +388,8 @@ figcaption, p > em:only-child {
   font-size: 9.2pt;
   color: #222222;
   margin-bottom: 0.7rem;
+  page-break-before: avoid;
+  break-before: avoid;
 }
 
 blockquote {
@@ -372,11 +398,6 @@ blockquote {
   margin: 0.7rem 0;
   padding: 0.55rem 0.85rem;
   color: #222222;
-}
-
-/* Screen preview footer hint */
-.print-footer-screen {
-  display: none;
 }
 
 @media screen {
