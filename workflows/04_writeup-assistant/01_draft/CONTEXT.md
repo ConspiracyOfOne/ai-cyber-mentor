@@ -25,4 +25,4 @@ Do NOT load: `02_methodology-builder/`, `03_cheatsheet-builder/`, `05_skill-find
 - `output/<slug>-pentest-report.md` (commercial pentest report Markdown ready for `02_render-pdf`)
 
 ## Check
-The learner reviews both Markdown drafts for technical accuracy, CVSS ratings, redactions, screenshot paths, and personal voice before proceeding to `02_render-pdf` or copying into their blog repo.
+The learner reviews both Markdown drafts for technical accuracy, CVSS ratings, redactions, screenshot paths, and personal voice before proceeding to `02_render-pdf` or approving delivery into the configured `Blog Posts Folder` (honoring `Blog Posts Subfolders`), `Blog Assets Folder`, and `Reports Folder` (honoring `Reports Organization`) in `setup/profile.md`.

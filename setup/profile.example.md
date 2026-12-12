@@ -15,10 +15,18 @@ default_pdf_theme: corporate-classic  # corporate-classic | executive-modern | m
 - **Cheat Sheets Base Folder:** `01 - CHEAT SHEETS` (or phase folders like `02 - INFORMATION GATHERING`, `03 - EXPLOITATION`)
 - **Write Mode:** `stage-then-approve` (always draft in workflow `output/` first; write to vault only after human approval)
 
-## Blog & Write-up Paths
-- **Blog Posts Folder:** `none` (or `/path/to/blog/_posts`)
-- **Blog Assets Folder:** `none` (or `/path/to/blog/assets/ctf`)
+## Blog, Write-up & Report Paths
+- **Blog Posts Folder:** `none` (or `/path/to/blog/_posts` or `/path/to/writeups`)
+- **Blog Posts Subfolders:** `by-platform` (`by-platform` | `flat` | custom)
+- **Blog Assets Folder:** `none` (or `/path/to/blog/assets/ctf` or `/path/to/writeups/assets`)
 - **Blog Framework:** `standard-markdown` (or `jekyll-chirpy`, `hugo`, `astro`)
+- **Reports Folder:** `none` (or `/path/to/reports` for final `.md`/`.html`/`.pdf` pentest reports)
+- **Reports Organization:** `per-target-folder` (`per-target-folder` (`<slug>/`) | `by-platform` | `flat`)
+- **Report Filename Pattern:** `<Target> - Findings Report.pdf`
+- **Obsidian Write-ups Copy Folder:** `none` (optional secondary vault copy folder)
+- **Obsidian Reports Copy Folder:** `none` (optional secondary vault copy folder)
+- **Write-up / Report Write Mode:** `stage-then-approve` (`stage-then-approve` | `direct-copy`)
+- **Default Deliverable Mode:** `paired` (`paired` | `standalone-report`)
 
 ## Learning & Certification Focus
 - **Primary Cert Track:** `HTB CPTS`

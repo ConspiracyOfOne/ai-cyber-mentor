@@ -26,4 +26,4 @@ Do NOT load: `01_lab-coach/`, `02_methodology-builder/`, `03_cheatsheet-builder/
 - `output/<slug>-pentest-report.pdf` (final commercial PDF report, when headless browser / WeasyPrint is available)
 
 ## Check
-The learner opens the rendered PDF (or HTML print preview) and visually confirms: cover page layout, severity KPI counts, table wrapping, screenshot legibility/redactions, page breaks, and running footer before publishing or submitting.
+The learner opens the rendered PDF (or HTML print preview) and visually confirms: cover page layout, severity KPI counts, table wrapping, screenshot legibility/redactions, page breaks, and running footer before approving delivery into the configured `Reports Folder` (using `Reports Organization` and `Report Filename Pattern`) and/or `Blog Assets Folder` in `setup/profile.md`.
