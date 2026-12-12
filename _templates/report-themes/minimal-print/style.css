@@ -1,0 +1,130 @@
+/*
+ * Theme: minimal-print
+ * Crisp, ink-friendly high-contrast layout optimized for OSCP/CRTP exam reports
+ * and clean black-and-white or minimal-color printing.
+ */
+
+:root {
+  --primary-color: #111827;
+  --accent-color: #374151;
+  --meta-label-bg: #f3f4f6;
+  --text-color: #111111;
+  --muted-text: #4b5563;
+  --border-color: #6b7280;
+  --surface-bg: #ffffff;
+  --code-bg: #f9fafb;
+  --sev-critical: #7f1d1d;
+  --sev-high: #9a3412;
+  --sev-medium: #854d0e;
+  --sev-low: #166534;
+  --sev-info: #1e40af;
+  --font-body: "Georgia", "Liberation Serif", "Times New Roman", serif;
+  --font-sans: "Segoe UI", Arial, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+}
+
+@page {
+  size: letter;
+  margin: 0.85in 0.8in 0.9in 0.8in;
+  @bottom-left {
+    content: var(--footer-client, "Penetration Test Report") " — " var(--footer-classification, "CONFIDENTIAL");
+    font-family: var(--font-sans);
+    font-size: 8pt;
+    color: #4b5563;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " / " counter(pages);
+    font-family: var(--font-sans);
+    font-size: 8pt;
+    color: #4b5563;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: var(--text-color);
+  background: var(--surface-bg);
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.report-container { max-width: 8.5in; margin: 0 auto; }
+
+.cover-page {
+  min-height: 9.1in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.2in 0.35in 0.5in 0.35in;
+  border-bottom: 2px solid var(--primary-color);
+  page-break-after: always;
+}
+
+.cover-logo img { max-height: 64px; object-fit: contain; }
+.cover-center { margin-top: 0.9in; }
+.cover-client { font-family: var(--font-sans); font-size: 12pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted-text); margin: 0 0 0.4rem 0; }
+.cover-title { font-family: var(--font-sans); font-size: 24pt; font-weight: 700; color: var(--primary-color); margin: 0; }
+.cover-subtitle { font-family: var(--font-sans); font-size: 11.5pt; color: var(--muted-text); margin-top: 0.5rem; }
+.cover-classification { font-family: var(--font-sans); font-size: 11pt; font-weight: 700; letter-spacing: 0.12em; border: 1.5px solid var(--primary-color); padding: 0.4rem 0.85rem; align-self: flex-start; margin: 1.8in 0 0.8in 0; }
+.cover-meta { font-family: var(--font-sans); font-size: 9.5pt; line-height: 1.7; color: var(--muted-text); }
+
+.toc-page { page-break-after: always; }
+.toc-title { font-family: var(--font-sans); font-size: 16pt; font-weight: 700; border-bottom: 1.5px solid var(--primary-color); padding-bottom: 0.3rem; margin-bottom: 1rem; }
+.toc-list { list-style: none; padding: 0; margin: 0; font-family: var(--font-sans); }
+.toc-item { display: flex; align-items: baseline; margin: 0.3rem 0; font-size: 9.8pt; }
+.toc-item.toc-h1 { font-weight: 700; margin-top: 0.55rem; }
+.toc-item.toc-h2 { padding-left: 1rem; }
+.toc-item.toc-h3 { padding-left: 2rem; font-size: 9.2pt; }
+.toc-item a { color: inherit; text-decoration: none; }
+.toc-dots { flex: 1; border-bottom: 1px dotted #9ca3af; margin: 0 0.45rem; }
+
+h1, h2, h3, h4 { font-family: var(--font-sans); color: var(--primary-color); page-break-after: avoid; }
+h1 { font-size: 15.5pt; border-bottom: 1.5px solid var(--primary-color); padding-bottom: 0.2rem; margin: 1.4rem 0 0.7rem 0; }
+h1.section-break { page-break-before: always; }
+h2 { font-size: 12.5pt; margin: 1.1rem 0 0.45rem 0; }
+h3 { font-size: 11pt; margin: 0.95rem 0 0.4rem 0; }
+h3.finding-heading { page-break-before: always; font-size: 12pt; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem; }
+h4 { font-size: 10pt; margin: 0.85rem 0 0.3rem 0; }
+
+p { margin: 0.4rem 0 0.65rem 0; }
+ul, ol { margin: 0.35rem 0 0.7rem 1.35rem; padding: 0; }
+li { margin: 0.2rem 0; }
+a { color: #111111; text-decoration: underline; }
+
+.kpi-bar { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.1rem 0; table-layout: fixed; font-family: var(--font-sans); page-break-inside: avoid; }
+.kpi-bar td { border: 1px solid var(--primary-color); text-align: center; padding: 0.45rem 0.25rem; }
+.kpi-bar tr.kpi-counts td { font-size: 15pt; font-weight: 700; background: #ffffff !important; color: var(--primary-color) !important; }
+.kpi-bar tr.kpi-labels td { font-size: 8.8pt; font-weight: 600; background: #f3f4f6; color: var(--primary-color); }
+
+.sev-cell-critical { color: var(--sev-critical) !important; font-weight: 700; text-align: center; background: #fef2f2 !important; }
+.sev-cell-high     { color: var(--sev-high) !important; font-weight: 700; text-align: center; background: #fff7ed !important; }
+.sev-cell-medium   { color: var(--sev-medium) !important; font-weight: 700; text-align: center; background: #fefce8 !important; }
+.sev-cell-low      { color: var(--sev-low) !important; font-weight: 700; text-align: center; background: #f0fdf4 !important; }
+.sev-cell-info     { color: var(--sev-info) !important; font-weight: 700; text-align: center; background: #eff6ff !important; }
+
+table { width: 100%; border-collapse: collapse; margin: 0.65rem 0 1rem 0; font-family: var(--font-sans); font-size: 9.3pt; }
+th, td { border: 1px solid var(--border-color); padding: 0.42rem 0.55rem; vertical-align: top; }
+thead th { background: #f3f4f6; color: var(--primary-color); font-weight: 700; border-bottom: 1.5px solid var(--primary-color); }
+
+table.finding-meta-table { page-break-inside: avoid; }
+table.finding-meta-table thead { display: none; }
+table.finding-meta-table td:first-child { width: 18%; background: var(--meta-label-bg); font-weight: 700; }
+
+code { font-family: var(--font-mono); font-size: 8.8pt; background: var(--code-bg); padding: 0.08rem 0.25rem; }
+pre { background: var(--code-bg); border: 1px solid var(--border-color); padding: 0.6rem 0.75rem; white-space: pre-wrap; word-break: break-word; font-size: 8.5pt; line-height: 1.4; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+
+figure img, p img { max-width: 100%; max-height: 4.5in; border: 1px solid var(--primary-color); display: block; margin: 0.5rem auto 0.3rem auto; }
+figcaption, p > em:only-child { display: block; text-align: center; font-family: var(--font-sans); font-style: italic; font-size: 8.8pt; color: var(--muted-text); margin-bottom: 0.7rem; }
+
+blockquote { border-left: 3px solid var(--primary-color); margin: 0.65rem 0; padding: 0.4rem 0.8rem; color: var(--muted-text); }
+
+@media screen {
+  body { background: #e5e7eb; padding: 24px 0; }
+  .report-container { background: #ffffff; padding: 0.75in 0.8in; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); }
+}

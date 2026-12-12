@@ -1,0 +1,389 @@
+/*
+ * Theme: corporate-classic
+ * Inspired by classic TCM Security / commercial findings reports:
+ * Navy (#134f5c) & Cyan (#4ba3d9) headers, bold Severity KPI bar,
+ * light-blue 2-column Finding Metadata Cards, and running confidential footer.
+ */
+
+:root {
+  --primary-color: #134f5c;
+  --accent-color: #4ba3d9;
+  --meta-label-bg: #7fc3e8;
+  --text-color: #1a1a1a;
+  --muted-text: #4a5568;
+  --border-color: #333333;
+  --surface-bg: #ffffff;
+  --code-bg: #f4f6f8;
+  --code-border: #d0d7de;
+  --sev-critical: #c00000;
+  --sev-high: #e60000;
+  --sev-medium: #f5b800;
+  --sev-low: #00a651;
+  --sev-info: #0070c0;
+  --font-body: "Segoe UI", "Calibri", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "Fira Code", monospace;
+}
+
+@page {
+  size: letter;
+  margin: 0.85in 0.8in 0.95in 0.8in;
+  @bottom-center {
+    content: var(--footer-client, "Security Assessment") "\A" var(--footer-classification, "BUSINESS CONFIDENTIAL");
+    white-space: pre;
+    font-family: var(--font-body);
+    font-size: 8.5pt;
+    color: #333333;
+    text-align: center;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: var(--font-body);
+    font-size: 8.5pt;
+    color: #333333;
+  }
+}
+
+@page :first {
+  @bottom-center { content: var(--footer-client, "Security Assessment") "\A" var(--footer-classification, "BUSINESS CONFIDENTIAL"); }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: var(--text-color);
+  background: var(--surface-bg);
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.report-container {
+  max-width: 8.5in;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Cover Page */
+.cover-page {
+  min-height: 9.2in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.4in 0.4in 0.6in 0.4in;
+  page-break-after: always;
+  break-after: page;
+}
+
+.cover-logo {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.cover-logo img {
+  max-height: 84px;
+  max-width: 260px;
+  object-fit: contain;
+}
+
+.cover-center {
+  text-align: center;
+  margin-top: 0.6in;
+}
+
+.cover-client {
+  font-size: 24pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 0.4rem 0;
+}
+
+.cover-title {
+  font-size: 21pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 0;
+}
+
+.cover-subtitle {
+  font-size: 12pt;
+  color: var(--primary-color);
+  margin-top: 0.6rem;
+  font-weight: 600;
+}
+
+.cover-classification {
+  text-align: center;
+  font-size: 15pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 2.2in 0 1.2in 0;
+}
+
+.cover-meta {
+  font-style: italic;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  color: #222222;
+}
+
+/* Table of Contents */
+.toc-page {
+  page-break-after: always;
+  break-after: page;
+}
+
+.toc-title {
+  text-align: center;
+  font-size: 18pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 1.2rem 0;
+  border: none;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  margin: 0.32rem 0;
+  font-size: 10.5pt;
+}
+
+.toc-item.toc-h1 { font-weight: 600; margin-top: 0.55rem; }
+.toc-item.toc-h2 { padding-left: 1.1rem; }
+.toc-item.toc-h3 { padding-left: 2.2rem; font-size: 10pt; }
+
+.toc-item a {
+  color: #111111;
+  text-decoration: none;
+  flex-shrink: 0;
+  max-width: 88%;
+}
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted #777777;
+  margin: 0 0.4rem;
+}
+
+/* Headings */
+h1 {
+  font-size: 17pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 1.6rem 0 0.7rem 0;
+  padding-bottom: 0.2rem;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h1.section-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+h2 {
+  font-size: 13.5pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 1.2rem 0 0.5rem 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h3 {
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 1.1rem 0 0.45rem 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h3.finding-heading {
+  page-break-before: always;
+  break-before: page;
+  font-size: 12.5pt;
+  margin-top: 0.4rem;
+}
+
+h4 {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0.9rem 0 0.35rem 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+p { margin: 0.45rem 0 0.65rem 0; }
+ul, ol { margin: 0.4rem 0 0.75rem 1.35rem; padding: 0; }
+li { margin: 0.22rem 0; }
+
+a { color: #0b63a8; text-decoration: underline; }
+
+/* Severity KPI Summary Bar */
+.kpi-bar {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8rem 0 1.2rem 0;
+  table-layout: fixed;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.kpi-bar td {
+  border: 1px solid var(--border-color);
+  text-align: center;
+  padding: 0.55rem 0.3rem;
+}
+
+.kpi-bar tr.kpi-counts td {
+  font-size: 16pt;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.kpi-bar tr.kpi-labels td {
+  font-size: 9.5pt;
+  font-weight: 600;
+  background: #ffffff;
+  color: #111111;
+  padding: 0.35rem;
+}
+
+.kpi-critical, .sev-cell-critical { background: var(--sev-critical) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+.kpi-high, .sev-cell-high         { background: var(--sev-high) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+.kpi-medium, .sev-cell-medium     { background: var(--sev-medium) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+.kpi-low, .sev-cell-low           { background: var(--sev-low) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+.kpi-info, .sev-cell-info         { background: var(--sev-info) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+
+/* Standard Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7rem 0 1.1rem 0;
+  font-size: 9.8pt;
+}
+
+th, td {
+  border: 1px solid var(--border-color);
+  padding: 0.45rem 0.6rem;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+thead th {
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Finding 2-Column Metadata Card */
+table.finding-meta-table {
+  margin-top: 0.4rem;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table.finding-meta-table thead { display: none; }
+
+table.finding-meta-table td:first-child {
+  width: 18%;
+  background: var(--meta-label-bg);
+  font-weight: 600;
+  color: #111111;
+  text-align: center;
+  vertical-align: middle;
+}
+
+table.finding-meta-table td:last-child {
+  width: 82%;
+  background: #ffffff;
+}
+
+/* Code & Preformatted Blocks */
+code {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  background: var(--code-bg);
+  padding: 0.1rem 0.28rem;
+  border-radius: 3px;
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-left: 3px solid var(--primary-color);
+  padding: 0.65rem 0.8rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 8.8pt;
+  line-height: 1.4;
+  margin: 0.6rem 0 0.9rem 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Screenshots & Figures */
+figure, .figure-block {
+  margin: 0.8rem auto 1rem auto;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+figure img, p img {
+  max-width: 100%;
+  max-height: 4.5in;
+  border: 1px solid #333333;
+  display: block;
+  margin: 0.5rem auto 0.35rem auto;
+}
+
+figcaption, p > em:only-child {
+  display: block;
+  text-align: center;
+  font-style: italic;
+  font-size: 9.2pt;
+  color: #222222;
+  margin-bottom: 0.7rem;
+}
+
+blockquote {
+  border-left: 3px solid var(--accent-color);
+  background: #f4f9fc;
+  margin: 0.7rem 0;
+  padding: 0.55rem 0.85rem;
+  color: #222222;
+}
+
+/* Screen preview footer hint */
+.print-footer-screen {
+  display: none;
+}
+
+@media screen {
+  body { background: #e5e7eb; padding: 24px 0; }
+  .report-container {
+    background: #ffffff;
+    padding: 0.75in 0.8in;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  }
+}

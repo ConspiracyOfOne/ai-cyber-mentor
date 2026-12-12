@@ -1,0 +1,258 @@
+/*
+ * Theme: executive-modern
+ * Dark-slate (#0f172a) & Indigo (#4f46e5) enterprise consulting report.
+ * Ideal for HTB CPTS, HTB CAPE, and modern executive deliverables.
+ */
+
+:root {
+  --primary-color: #0f172a;
+  --accent-color: #4f46e5;
+  --meta-label-bg: #eef2ff;
+  --text-color: #1e293b;
+  --muted-text: #64748b;
+  --border-color: #cbd5e1;
+  --surface-bg: #ffffff;
+  --code-bg: #0f172a;
+  --code-fg: #e2e8f0;
+  --sev-critical: #b91c1c;
+  --sev-high: #ea580c;
+  --sev-medium: #d97706;
+  --sev-low: #15803d;
+  --sev-info: #2563eb;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+@page {
+  size: letter;
+  margin: 0.8in 0.75in 0.9in 0.75in;
+  @bottom-left {
+    content: var(--footer-client, "Security Assessment") "  |  " var(--footer-classification, "CONFIDENTIAL");
+    font-family: var(--font-body);
+    font-size: 8pt;
+    color: #64748b;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: var(--font-body);
+    font-size: 8pt;
+    color: #64748b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 10pt;
+  line-height: 1.55;
+  color: var(--text-color);
+  background: var(--surface-bg);
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.report-container { max-width: 8.5in; margin: 0 auto; }
+
+/* Cover Page */
+.cover-page {
+  min-height: 9.2in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 14px solid var(--primary-color);
+  padding: 0.9in 0.45in 0.5in 0.45in;
+  page-break-after: always;
+  break-after: page;
+}
+
+.cover-logo img { max-height: 70px; max-width: 240px; object-fit: contain; }
+
+.cover-center {
+  border-left: 5px solid var(--accent-color);
+  padding-left: 1.4rem;
+  margin-top: 1.2in;
+}
+
+.cover-client {
+  font-size: 13pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-color);
+  margin: 0 0 0.5rem 0;
+}
+
+.cover-title {
+  font-size: 28pt;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.cover-subtitle {
+  font-size: 12pt;
+  color: var(--muted-text);
+  margin-top: 0.75rem;
+}
+
+.cover-classification {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 0.45rem 0.95rem;
+  border-radius: 4px;
+  margin: 1.8in 0 0.8in 0;
+}
+
+.cover-meta {
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.9rem;
+  font-size: 9.8pt;
+  color: var(--muted-text);
+  line-height: 1.7;
+}
+
+/* TOC */
+.toc-page { page-break-after: always; break-after: page; }
+.toc-title {
+  font-size: 18pt;
+  font-weight: 800;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-item { display: flex; align-items: baseline; margin: 0.35rem 0; }
+.toc-item.toc-h1 { font-weight: 700; color: var(--primary-color); margin-top: 0.6rem; }
+.toc-item.toc-h2 { padding-left: 1rem; color: var(--text-color); }
+.toc-item.toc-h3 { padding-left: 2rem; font-size: 9.4pt; color: var(--muted-text); }
+.toc-item a { color: inherit; text-decoration: none; }
+.toc-dots { flex: 1; border-bottom: 1px dotted #cbd5e1; margin: 0 0.5rem; }
+
+/* Headings */
+h1 {
+  font-size: 17pt;
+  font-weight: 800;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 0.25rem;
+  margin: 1.5rem 0 0.75rem 0;
+  page-break-after: avoid;
+}
+h1.section-break { page-break-before: always; break-before: page; }
+h2 { font-size: 13pt; font-weight: 700; color: var(--primary-color); margin: 1.2rem 0 0.45rem 0; page-break-after: avoid; }
+h3 { font-size: 11.2pt; font-weight: 700; color: var(--accent-color); margin: 1rem 0 0.4rem 0; page-break-after: avoid; }
+h3.finding-heading {
+  page-break-before: always;
+  break-before: page;
+  font-size: 13pt;
+  color: var(--primary-color);
+  border-left: 4px solid var(--accent-color);
+  padding-left: 0.65rem;
+}
+h4 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-text); margin: 1rem 0 0.35rem 0; page-break-after: avoid; }
+
+p { margin: 0.45rem 0 0.65rem 0; }
+ul, ol { margin: 0.4rem 0 0.75rem 1.3rem; padding: 0; }
+li { margin: 0.22rem 0; }
+a { color: var(--accent-color); text-decoration: none; }
+
+/* KPI Bar */
+.kpi-bar {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+  margin: 0.8rem 0 1.2rem 0;
+  table-layout: fixed;
+  page-break-inside: avoid;
+}
+.kpi-bar td { border: none; border-radius: 6px; text-align: center; padding: 0.55rem 0.3rem; }
+.kpi-bar tr.kpi-counts td { font-size: 17pt; font-weight: 800; color: #ffffff; }
+.kpi-bar tr.kpi-labels td { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: #f8fafc; color: var(--primary-color); border: 1px solid var(--border-color); }
+
+.kpi-critical, .sev-cell-critical { background: var(--sev-critical) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+.kpi-high, .sev-cell-high         { background: var(--sev-high) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+.kpi-medium, .sev-cell-medium     { background: var(--sev-medium) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+.kpi-low, .sev-cell-low           { background: var(--sev-low) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+.kpi-info, .sev-cell-info         { background: var(--sev-info) !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 0.7rem 0 1.1rem 0; font-size: 9.5pt; }
+th, td { border: 1px solid var(--border-color); padding: 0.5rem 0.65rem; vertical-align: top; }
+thead th { background: var(--primary-color); color: #ffffff; font-weight: 600; text-align: left; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+
+table.finding-meta-table { page-break-inside: avoid; }
+table.finding-meta-table thead { display: none; }
+table.finding-meta-table td:first-child {
+  width: 19%;
+  background: var(--meta-label-bg) !important;
+  color: var(--primary-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 8.4pt;
+  letter-spacing: 0.04em;
+}
+table.finding-meta-table td:last-child { width: 81%; background: #ffffff !important; }
+
+/* Code */
+code {
+  font-family: var(--font-mono);
+  font-size: 8.8pt;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 8.5pt;
+  line-height: 1.45;
+  margin: 0.65rem 0 0.95rem 0;
+  page-break-inside: avoid;
+}
+pre code { background: none; color: inherit; padding: 0; }
+
+/* Images & Figures */
+figure img, p img {
+  max-width: 100%;
+  max-height: 4.5in;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  display: block;
+  margin: 0.55rem auto 0.35rem auto;
+}
+figcaption, p > em:only-child {
+  display: block;
+  text-align: center;
+  font-style: italic;
+  font-size: 9pt;
+  color: var(--muted-text);
+  margin-bottom: 0.75rem;
+}
+
+blockquote {
+  border-left: 4px solid var(--accent-color);
+  background: #f8fafc;
+  margin: 0.7rem 0;
+  padding: 0.6rem 0.9rem;
+}
+
+@media screen {
+  body { background: #e2e8f0; padding: 24px 0; }
+  .report-container { background: #ffffff; padding: 0.75in 0.8in; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12); }
+}

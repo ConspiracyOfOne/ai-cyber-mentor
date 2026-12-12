@@ -1,0 +1,17 @@
+# Personal user configuration & voice (local instance — never commit)
+setup/profile.md
+setup/my-voice.md
+setup/report-themes/*
+!setup/report-themes/.gitkeep
+
+# Active lab records & staged workflow outputs (product artifacts)
+labs/*
+!labs/.gitkeep
+workflows/**/output/*
+!workflows/**/output/.gitkeep
+
+# OS & Python artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
