@@ -1,0 +1,15 @@
+# Optional Python packages for progressive PDF enhancements in _tools/render_report.py.
+# Not required: all scripts in _tools/ run on Python 3 standard library only by default.
+#
+# Install with:
+#   pip install -r requirements-optional.txt
+
+# 2-3 pass Table of Contents page-number resolution under headless Edge/Chrome
+pypdf>=4.0.0
+
+# 4-column visual QA contact-sheet PNG generation (qa/<stem>-contact-sheet.png)
+pymupdf>=1.24.0
+pillow>=10.0.0
+
+# Optional alternative HTML-to-PDF engine (supports CSS Paged Media target-counter() natively):
+# weasyprint>=60.0

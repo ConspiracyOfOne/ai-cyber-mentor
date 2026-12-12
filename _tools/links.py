@@ -18,6 +18,12 @@ except Exception:
     pass
 
 SKIP = {"node_modules", "_archive", "_templates", "raw", "labs"}
+SKIP_LOCAL_FILES = {
+    "setup/profile.md",
+    "setup/my-voice.md",
+    "setup/custom-sources.md",
+    "setup/installed-skills.md",
+}
 LINK = re.compile(r"\[[^\]]*\]\((<[^>]+>|[^)\s]+)\)")
 TICK = re.compile(r"`([^`\s]+)`")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
@@ -78,8 +84,12 @@ def main():
         del args[i:i + 2]
     root = Path(args[0]).resolve() if args else Path(__file__).resolve().parent.parent
 
-    files = sorted(f for f in root.rglob("*.md")
-                   if not any(p.startswith(".") or p in skip for p in f.relative_to(root).parts[:-1]))
+    files = sorted(
+        f for f in root.rglob("*.md")
+        if not any(p.startswith(".") or p in skip for p in f.relative_to(root).parts[:-1])
+        and f.relative_to(root).as_posix() not in SKIP_LOCAL_FILES
+        and not f.relative_to(root).as_posix().startswith("setup/report-themes/")
+    )
     broken, nodes, edges, checked = [], [], [], 0
 
     def link(f, rel, target):
@@ -116,7 +126,11 @@ def main():
             for m in LINK.finditer(line):
                 link(f, rel, m.group(1)[1:-1] if m.group(1).startswith("<") else m.group(1))
             if in_inputs and re.match(r"\s*[-*]\s", line):
-                strict = "reference" in line.lower()
+                low_line = line.lower()
+                strict = (
+                    any(k in low_line for k in ("reference", "template", "themes"))
+                    and "optional" not in low_line
+                )
                 for m in TICK.finditer(line):
                     p = m.group(1)
                     if not looks_like_path(p):

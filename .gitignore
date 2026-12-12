@@ -1,6 +1,8 @@
-# Personal user configuration & voice (local instance — never commit)
+# Personal user configuration, voice & local overlays (local instance - never commit)
 setup/profile.md
 setup/my-voice.md
+setup/custom-sources.md
+setup/installed-skills.md
 setup/report-themes/*
 !setup/report-themes/.gitkeep
 
