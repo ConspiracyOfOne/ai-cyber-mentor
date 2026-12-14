@@ -54,15 +54,25 @@ Acme Lab engaged Example Security to assess `api_service_name` with _emphasized_
 
 <!-- AUTO_KPI_BAR -->
 
+| Finding | Severity | Recommendation |
+|---|---|---|
+| WPT-001: Remote Code Execution | Critical | Disable unsafe shell invocation immediately. |
+| WPT-002: Missing Access Control | High | Enforce server-side role checks. |
+
 # Technical Findings
 
-### Finding WPT-001: Remote Code Execution (Critical)
+## Web Application Findings
+
+### Finding WPT-001: Remote `Code` Execution (Critical)
 
 | Field | Details |
 |---|---|
 | Description | Verified command execution on the application host. |
+| References | [CWE-78: OS Command Injection](https://cwe.mitre.org/data/definitions/78.html) |
 
 #### Evidence / Steps to Reproduce
+
+1. Trigger command execution:
 
 ```bash
 line01
@@ -88,8 +98,14 @@ line20
 line21
 ```
 
-![Evidence Screenshot](proof.png)
+2. Verify proof screenshot:
+
+![Evidence Screenshot](proof (1).png)
 *Figure 1: Proof of command execution.*
+
+##### Additional Note
+
+Confirmed command execution without modifying database records.
 
 #### Remediation
 
@@ -133,12 +149,33 @@ class TestRenderReport(unittest.TestCase):
                 self.assertEqual(res.returncode, 0, f"{theme} failed:\n{res.stdout}\n{res.stderr}")
                 html_text = (theme_out / "sample-report.html").read_text(encoding="utf-8")
 
-                # Semantic figure + caption from adjacent lines
+                # Semantic figure + caption from adjacent lines (including parens in filename)
                 self.assertIn("<figure>", html_text)
+                self.assertIn('src="proof (1).png"', html_text)
                 self.assertIn("<figcaption>Figure 1: Proof of command execution.</figcaption>", html_text)
-                # Combined H1 titles still trigger section breaks
-                self.assertIn('class="section-break">Assessment Overview &amp; Components</h1>', html_text)
-                self.assertIn('class="section-break">Scope, Exclusions &amp; Client Allowances</h1>', html_text)
+                # Smart-fit sections wrap front-matter H1s; Technical Findings forces a section break
+                self.assertIn('<section class="report-section">', html_text)
+                self.assertIn('<section class="report-section section-technical-findings">', html_text)
+                self.assertIn('class="section-break">Technical Findings</h1>', html_text)
+                # First finding stays attached to Technical Findings; subsequent findings break
+                self.assertIn('<article class="finding-card finding-first sev-critical">', html_text)
+                self.assertIn('<article class="finding-card finding-next sev-high">', html_text)
+                # Trailing severity wrapped in .finding-title-sev for badge dedup
+                self.assertIn('<span class="finding-title-sev"> (Critical)</span>', html_text)
+                # Ordered list preserves start="2" across code blocks & Evidence steps wrapped
+                self.assertIn('<ol start="2">', html_text)
+                self.assertIn('<div class="evidence-step">', html_text)
+                self.assertIn('class="finding-subsection finding-evidence', html_text)
+                self.assertIn('class="finding-subsection finding-remediation"', html_text)
+                # TOC strips inline code backticks cleanly
+                self.assertIn('<span class="toc-label">Finding WPT-001: Remote Code Execution (Critical)</span>', html_text)
+                # Summary table receives colgroup + summary-table class
+                self.assertIn('<table class="summary-table">', html_text)
+                self.assertIn('<col class="col-severity">', html_text)
+                # H5 headings rendered cleanly
+                self.assertIn('<h5 id="additional-note">Additional Note</h5>', html_text)
+                # Hyperlinked finding reference rendered as anchor
+                self.assertIn('<a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78: OS Command Injection</a>', html_text)
                 # Non-KPI HTML comments stripped
                 self.assertNotIn("internal draft note", html_text)
                 # Underscore italic works without mangling snake_case
@@ -154,6 +191,9 @@ class TestRenderReport(unittest.TestCase):
                 # @page receives A4 + classification vars directly
                 self.assertIn("size: A4;", html_text)
                 self.assertIn('--footer-classification: "LAB CONFIDENTIAL";', html_text)
+                # accent_color lightens --accent-soft instead of clobbering it with the raw hex
+                self.assertIn("--accent-color: #0ea5e9;", html_text)
+                self.assertNotIn("--accent-soft: #0ea5e9;", html_text)
                 # WeasyPrint target-counter TOC rule present
                 self.assertIn("target-counter(attr(href), page)", html_text)
                 # KPI bar & top recommendations sidebar populated
@@ -172,9 +212,17 @@ class TestRenderReport(unittest.TestCase):
                 self.assertIn("var(--page-w", css)
                 self.assertIn("table-header-group", css)
                 self.assertIn("overflow-wrap: anywhere", css)
+                self.assertIn("white-space: nowrap", css)
+                self.assertIn("--finding-sev-color", css)
+                self.assertIn("text-decoration: underline", css)
                 self.assertIn(".code-frame.tall", css)
                 self.assertIn("orphans:", css)
                 self.assertIn("break-before: avoid", css)
+
+    def test_normalize_pdf_text_handles_hyphen_wraps(self):
+        raw = "Finding AD-002: Kerberos Pre-Authentication Disabled on Domain Account (AS-\nREP Roasting)"
+        norm = render_report._normalize_pdf_text(raw)
+        self.assertIn("(as-rep roasting)", norm)
 
     def test_custom_themes_dir_and_repo_root_logo_fallback(self):
         with tempfile.TemporaryDirectory(prefix="acm-custom-theme-") as tmp:

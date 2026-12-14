@@ -225,13 +225,15 @@ h3 {
 }
 
 h3.finding-heading {
-  page-break-before: always;
-  break-before: page;
+  page-break-before: auto;
+  break-before: auto;
   font-size: 12.5pt;
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
+  border-left: 4.5px solid var(--finding-sev-color, var(--primary-color));
+  padding-left: 0.65rem;
 }
 
-h4 {
+h4, h5, h6 {
   font-size: 10.5pt;
   font-weight: 700;
   color: var(--primary-color);
@@ -306,6 +308,13 @@ thead th {
   color: #ffffff;
   font-weight: 600;
   text-align: center;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+td[class^="sev-cell-"] {
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 /* Finding 2-Column Metadata Card */

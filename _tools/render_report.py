@@ -38,15 +38,7 @@ DEFAULT_THEME = "executive-modern"
 TALL_CODE_LINES = 20
 
 SECTION_BREAK_H1 = {
-    "assessment overview",
-    "finding severity ratings",
-    "scope",
-    "executive summary",
-    "vulnerability summary",
-    "vulnerability summary & report card",
     "technical findings",
-    "conclusion",
-    "conclusion & next steps",
 }
 
 
@@ -64,6 +56,21 @@ def sanitize_hex_color(value, default):
     if value and re.match(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$", value.strip()):
         return value.strip()
     return default
+
+
+def lighten_hex_color(hex_color, ratio=0.58):
+    """Blend a hex color toward white for high-contrast soft accents on dark backgrounds."""
+    c = sanitize_hex_color(hex_color, "")
+    if not c:
+        return ""
+    raw = c[1:]
+    if len(raw) == 3:
+        raw = "".join(ch * 2 for ch in raw)
+    r, g, b = int(raw[0:2], 16), int(raw[2:4], 16), int(raw[4:6], 16)
+    lr = round(r + (255 - r) * ratio)
+    lg = round(g + (255 - g) * ratio)
+    lb = round(b + (255 - b) * ratio)
+    return f"#{lr:02x}{lg:02x}{lb:02x}"
 
 SEV_CLASS = {
     "critical": "sev-cell-critical",
@@ -98,8 +105,32 @@ BASE_COMPAT_CSS = """
 .exec-layout { display: block; }
 .cover-bottom { display: flex; flex-direction: column; }
 .finding-card { margin: 0; padding: 0; border: none; background: transparent; }
+.finding-card.sev-critical { --finding-sev-color: var(--sev-critical); }
+.finding-card.sev-high     { --finding-sev-color: var(--sev-high); }
+.finding-card.sev-medium   { --finding-sev-color: var(--sev-medium); }
+.finding-card.sev-low      { --finding-sev-color: var(--sev-low); }
+.finding-card.sev-info     { --finding-sev-color: var(--sev-info); }
+.finding-card.finding-first { page-break-before: auto; break-before: auto; }
+.finding-card.finding-next  { page-break-before: always; break-before: page; }
 .finding-card-header { display: block; }
+.report-section { page-break-inside: avoid; break-inside: avoid; }
+.report-section.section-flow { page-break-before: always; break-before: page; page-break-inside: auto; break-inside: auto; }
+.report-section.section-technical-findings { page-break-before: always; break-before: page; page-break-inside: auto; break-inside: auto; }
+.finding-subsection { page-break-inside: avoid; break-inside: avoid; }
+.finding-subsection.finding-evidence-tall { page-break-before: always; break-before: page; page-break-inside: auto; break-inside: auto; }
+.evidence-step { page-break-inside: avoid; break-inside: avoid; }
+.list-lead { page-break-after: avoid; break-after: avoid; }
 .code-frame { margin: 0; }
+thead th { white-space: nowrap; overflow-wrap: normal; }
+td[class^="sev-cell-"] { white-space: nowrap; overflow-wrap: normal; min-width: 6rem; }
+table.summary-table { table-layout: fixed; }
+table.summary-table col.col-finding { width: 34%; }
+table.summary-table col.col-severity { width: 15%; }
+table.summary-table col.col-recommendation { width: 51%; }
+table.severity-scale-table { table-layout: fixed; }
+table.severity-scale-table col.col-scale-sev { width: 17%; }
+table.severity-scale-table col.col-scale-cvss { width: 19%; }
+table.severity-scale-table col.col-scale-def { width: 64%; }
 .toc-link {
   display: flex;
   align-items: baseline;
@@ -236,23 +267,23 @@ def render_inline(text, base_dir):
         return f"\x00CODE{len(code_spans) - 1}\x00"
     text = re.sub(r"`([^`]+)`", save_code, text)
 
-    # Images ![alt](src)
+    # Images ![alt](src) (supports balanced parentheses in filenames)
     images = []
     def save_img(m):
         alt = html.escape(m.group(1), quote=True)
         src = resolve_image_src(m.group(2).strip(), base_dir)
         images.append(f'<img src="{src}" alt="{alt}">')
         return f"\x00IMG{len(images) - 1}\x00"
-    text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", save_img, text)
+    text = re.sub(r"!\[([^\]]*)\]\(([^)\n]+(?:\([^)\n]*\)[^)\n]*)*)\)", save_img, text)
 
-    # Links [label](url)
+    # Links [label](url) (supports balanced parentheses in URLs)
     links = []
     def save_link(m):
         label = html.escape(m.group(1))
         href = html.escape(m.group(2).strip(), quote=True)
         links.append(f'<a href="{href}">{label}</a>')
         return f"\x00LNK{len(links) - 1}\x00"
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", save_link, text)
+    text = re.sub(r"\[([^\]]+)\]\(([^)\n]+(?:\([^)\n]*\)[^)\n]*)*)\)", save_link, text)
 
     text = html.escape(text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
@@ -306,7 +337,7 @@ def extract_findings_summary(body):
 
     for line in lines:
         s = line.strip()
-        hm = re.match(r"^(#{1,4})\s+(.*)$", s)
+        hm = re.match(r"^(#{1,6})\s+(.*)$", s)
         if hm:
             lvl = len(hm.group(1))
             title = hm.group(2).strip()
@@ -415,9 +446,26 @@ def parse_table(lines, start, base_dir, after_finding):
 
     header = rows[0]
     body_rows = rows[2:]
-    is_meta = after_finding and len(header) == 2 and header[0].lower() in {"field", "attribute", "property"}
-    tbl_class = ' class="finding-meta-table"' if is_meta else ""
-    out = [f"<table{tbl_class}>", "<thead><tr>"]
+    header_low = [h.strip().lower() for h in header]
+    is_meta = after_finding and len(header) == 2 and header_low[0] in {"field", "attribute", "property"}
+    is_summary = (not is_meta) and len(header) == 3 and header_low[1] in {"severity", "risk", "rating"}
+    is_sev_scale = (not is_meta) and len(header) == 3 and header_low[0] == "severity" and "cvss" in header_low[1]
+
+    if is_meta:
+        tbl_class = ' class="finding-meta-table"'
+    elif is_summary:
+        tbl_class = ' class="summary-table"'
+    elif is_sev_scale:
+        tbl_class = ' class="severity-scale-table"'
+    else:
+        tbl_class = ""
+
+    out = [f"<table{tbl_class}>"]
+    if is_summary:
+        out.append('<colgroup><col class="col-finding"><col class="col-severity"><col class="col-recommendation"></colgroup>')
+    elif is_sev_scale:
+        out.append('<colgroup><col class="col-scale-sev"><col class="col-scale-cvss"><col class="col-scale-def"></colgroup>')
+    out.append("<thead><tr>")
     for h in header:
         out.append(f"<th>{render_inline(h, base_dir)}</th>")
     out.append("</tr></thead><tbody>")
@@ -436,13 +484,15 @@ def parse_table(lines, start, base_dir, after_finding):
     return "\n".join(out), i
 
 
-STANDALONE_IMG_RE = re.compile(r"^!\[([^\]]*)\]\(([^)]+)\)$")
+STANDALONE_IMG_RE = re.compile(r"^!\[([^\]]*)\]\(([^)\n]+(?:\([^)\n]*\)[^)\n]*)*)\)$")
 STANDALONE_CAPTION_RE = re.compile(r"^(?:\*([^*]+)\*|_([^_]+)_)$")
 LIST_ITEM_RE = re.compile(r"^(\s*)(?:([-*])|(\d+)\.)\s+(.*)$")
+STANDALONE_BOLD_LEAD_RE = re.compile(r"^\*\*[^*]+:?\*\*$")
+FINDING_TRAILING_SEV_RE = re.compile(r"^(.*?)(\s*\((?:Critical|High|Medium|Low|Informational|Info)\))\s*$", re.I)
 
 
 def parse_list(lines, start, base_dir):
-    """Parse nested unordered/ordered Markdown lists preserving indentation hierarchy."""
+    """Parse nested unordered/ordered Markdown lists preserving indentation hierarchy and <ol start>."""
     first_m = LIST_ITEM_RE.match(lines[start])
     if not first_m:
         return "", start
@@ -450,7 +500,10 @@ def parse_list(lines, start, base_dir):
     def _build(idx, base_indent):
         m0 = LIST_ITEM_RE.match(lines[idx])
         tag = "ul" if m0.group(2) else "ol"
-        parts = [f"<{tag}>"]
+        if tag == "ol" and m0.group(3) and int(m0.group(3)) != 1:
+            parts = [f'<ol start="{int(m0.group(3))}">']
+        else:
+            parts = [f"<{tag}>"]
         i = idx
         while i < len(lines):
             m = LIST_ITEM_RE.match(lines[i])
@@ -490,6 +543,59 @@ def parse_list(lines, start, base_dir):
     return _build(start, len(first_m.group(1).replace("\t", "    ")))
 
 
+def render_finding_title(title_raw, base_dir):
+    m = FINDING_TRAILING_SEV_RE.match(title_raw)
+    if m:
+        main_part = render_inline(m.group(1).rstrip(), base_dir)
+        sev_part = html.escape(m.group(2))
+        return f'{main_part}<span class="finding-title-sev">{sev_part}</span>'
+    return render_inline(title_raw, base_dir)
+
+
+def _estimate_section_is_tall(lines, start_idx):
+    """Estimate if an H1 section exceeds a single page so long sections start fresh and flow."""
+    non_empty = 0
+    in_fence = False
+    for idx in range(start_idx, len(lines)):
+        s = lines[idx].strip()
+        if s.startswith("```"):
+            in_fence = not in_fence
+            non_empty += 1
+            continue
+        if not in_fence and re.match(r"^#\s+", s):
+            break
+        if s:
+            non_empty += 1
+    return non_empty > 34
+
+
+def _estimate_evidence_is_tall(lines, start_idx):
+    """Estimate if an Evidence subsection will not fit below a finding metadata table."""
+    code_lines = 0
+    images = 0
+    steps = 0
+    non_empty = 0
+    in_fence = False
+    for idx in range(start_idx, len(lines)):
+        s = lines[idx].strip()
+        if s.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            code_lines += 1
+            continue
+        if re.match(r"^#{1,4}\s+", s):
+            break
+        if not s:
+            continue
+        non_empty += 1
+        if STANDALONE_IMG_RE.match(s):
+            images += 1
+        elif re.match(r"^\d+\.\s+", s):
+            steps += 1
+    return images >= 1 or steps >= 3 or code_lines > 16 or non_empty > 24
+
+
 def markdown_to_html(body, base_dir, meta, counts, top_recs):
     lines = body.splitlines()
     out = []
@@ -497,8 +603,13 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
     slug_seen = {}
     i = 0
     after_finding = False
+    in_section = False
     in_finding_card = False
+    in_finding_subsection = False
+    in_evidence_subsection = False
+    in_evidence_step = False
     in_exec_summary = False
+    findings_since_header = 0
 
     def unique_slug(title):
         base = slugify(title)
@@ -506,8 +617,23 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
         slug_seen[base] = n + 1
         return f"{base}-{n}" if n else base
 
+    def close_evidence_step():
+        nonlocal in_evidence_step
+        if in_evidence_step:
+            out.append("</div>")
+            in_evidence_step = False
+
+    def close_finding_subsection():
+        nonlocal in_finding_subsection, in_evidence_subsection
+        close_evidence_step()
+        if in_finding_subsection:
+            out.append("</div>")
+            in_finding_subsection = False
+            in_evidence_subsection = False
+
     def close_finding():
         nonlocal in_finding_card
+        close_finding_subsection()
         if in_finding_card:
             out.append("</article>")
             in_finding_card = False
@@ -516,9 +642,16 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
         nonlocal in_exec_summary
         if in_exec_summary:
             out.append("  </div>")
-            out.append(build_exec_sidebar(meta, counts, top_recs))
             out.append("</div>")
             in_exec_summary = False
+
+    def close_section():
+        nonlocal in_section
+        close_finding()
+        close_exec()
+        if in_section:
+            out.append("</section>")
+            in_section = False
 
     while i < len(lines):
         line = lines[i]
@@ -575,8 +708,8 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
             i += 1
             continue
 
-        # Heading
-        hm = re.match(r"^(#{1,4})\s+(.*)$", stripped)
+        # Heading (H1-H6)
+        hm = re.match(r"^(#{1,6})\s+(.*)$", stripped)
         if hm:
             lvl = len(hm.group(1))
             title_raw = hm.group(2).strip()
@@ -584,12 +717,24 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
             low_title = title_raw.lower()
 
             if lvl == 1:
-                close_finding()
-                close_exec()
+                close_section()
+                findings_since_header = 0
+                is_tech = is_section_break_h1(title_raw)
+                if is_tech:
+                    sec_cls = "report-section section-technical-findings"
+                elif _estimate_section_is_tall(lines, i + 1):
+                    sec_cls = "report-section section-flow"
+                else:
+                    sec_cls = "report-section"
+                out.append(f'<section class="{sec_cls}">')
+                in_section = True
             elif lvl == 2:
                 close_finding()
+                findings_since_header = 0
             elif lvl == 3 and low_title.startswith("finding "):
                 close_finding()
+            elif lvl == 4 and in_finding_card:
+                close_finding_subsection()
 
             if lvl <= 3:
                 toc.append((lvl, sid, title_raw))
@@ -597,9 +742,11 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
             if lvl == 3 and low_title.startswith("finding "):
                 sev = parse_finding_severity(title_raw)
                 sev_slug = "info" if sev == "Informational" else sev.lower()
-                out.append(f'<article class="finding-card sev-{sev_slug}">')
+                pos_cls = "finding-first" if findings_since_header == 0 else "finding-next"
+                findings_since_header += 1
+                out.append(f'<article class="finding-card {pos_cls} sev-{sev_slug}">')
                 out.append('  <header class="finding-card-header">')
-                out.append(f'    <h3 id="{sid}" class="finding-heading">{render_inline(title_raw, base_dir)}</h3>')
+                out.append(f'    <h3 id="{sid}" class="finding-heading">{render_finding_title(title_raw, base_dir)}</h3>')
                 out.append(f'    <span class="finding-sev-badge sev-badge-{sev_slug}">{sev.upper()}</span>')
                 out.append('  </header>')
                 in_finding_card = True
@@ -607,11 +754,33 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
                 i += 1
                 continue
 
+            if lvl == 4 and in_finding_card:
+                if "evidence" in low_title or "reproduce" in low_title:
+                    tall_ev = _estimate_evidence_is_tall(lines, i + 1)
+                    ev_cls = "finding-subsection finding-evidence finding-evidence-tall" if tall_ev else "finding-subsection finding-evidence"
+                    out.append(f'<div class="{ev_cls}">')
+                    in_finding_subsection = True
+                    in_evidence_subsection = True
+                elif "remediation" in low_title or "recommendation" in low_title:
+                    out.append('<div class="finding-subsection finding-remediation">')
+                    in_finding_subsection = True
+                    in_evidence_subsection = False
+                else:
+                    out.append('<div class="finding-subsection">')
+                    in_finding_subsection = True
+                    in_evidence_subsection = False
+                out.append(f'<h4 id="{sid}">{render_inline(title_raw, base_dir)}</h4>')
+                after_finding = False
+                i += 1
+                continue
+
             cls = ' class="section-break"' if (lvl == 1 and is_section_break_h1(title_raw)) else ""
             out.append(f'<h{lvl} id="{sid}"{cls}>{render_inline(title_raw, base_dir)}</h{lvl}>')
 
             if lvl == 1 and low_title == "executive summary":
-                out.append('<div class="exec-layout">\n  <div class="exec-prose">')
+                out.append('<div class="exec-layout">')
+                out.append(build_exec_sidebar(meta, counts, top_recs))
+                out.append('  <div class="exec-prose">')
                 in_exec_summary = True
 
             after_finding = False
@@ -664,6 +833,11 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
 
         # Unordered or ordered list (with nested sublist support)
         if re.match(r"^[-*]\s+|^\d+\.\s+", stripped):
+            is_ordered_step = in_evidence_subsection and bool(re.match(r"^\d+\.\s+", stripped))
+            if is_ordered_step:
+                close_evidence_step()
+                out.append('<div class="evidence-step">')
+                in_evidence_step = True
             list_html, i = parse_list(lines, i, base_dir)
             out.append(list_html)
             after_finding = False
@@ -682,11 +856,12 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
                 break
             para.append(s)
             i += 1
-        out.append(f"<p>{render_inline(' '.join(para), base_dir)}</p>")
+        para_text = " ".join(para)
+        p_cls = ' class="list-lead"' if STANDALONE_BOLD_LEAD_RE.match(para_text.strip()) else ""
+        out.append(f"<p{p_cls}>{render_inline(para_text, base_dir)}</p>")
         after_finding = False
 
-    close_finding()
-    close_exec()
+    close_section()
     return "\n".join(out), toc
 
 
@@ -786,10 +961,11 @@ def build_toc(toc, page_map=None):
     items = []
     for lvl, sid, title in toc:
         pnum = str(page_map.get(sid, ""))
+        clean_label = html.escape(strip_markdown_plain(title))
         items.append(
             f'  <li class="toc-item toc-h{lvl}">'
             f'<a class="toc-link" href="#{sid}">'
-            f'<span class="toc-label">{html.escape(title)}</span>'
+            f'<span class="toc-label">{clean_label}</span>'
             '<span class="toc-dots"></span>'
             f'<span class="toc-page-num">{pnum}</span>'
             '</a></li>'
@@ -880,6 +1056,14 @@ def export_pdf(html_path, pdf_path):
     return False, "none", "none", "No local Edge/Chrome/WeasyPrint binary detected."
 
 
+def _normalize_pdf_text(text):
+    """Normalize extracted PDF text so hyphenated line wraps (e.g. AS-\\nREP) match cleanly."""
+    t = re.sub(r"-\s*\r?\n\s*", "-", text)
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"-\s+", "-", t)
+    return t.lower().strip()
+
+
 def locate_toc_pages(pdf_path, toc):
     """Optional progressive enhancement using pypdf to resolve exact TOC page numbers."""
     try:
@@ -891,15 +1075,14 @@ def locate_toc_pages(pdf_path, toc):
     page_texts = []
     for idx, page in enumerate(reader.pages):
         raw = page.extract_text() or ""
-        norm = re.sub(r"\s+", " ", raw).lower()
-        page_texts.append((idx + 1, norm))
+        page_texts.append((idx + 1, _normalize_pdf_text(raw)))
 
     # Skip cover (page 1) and TOC page(s) (usually page 2) when searching headings
     start_page = 3 if len(page_texts) >= 3 else 1
     # Detect if TOC spans more than 1 page by looking for first non-TOC heading page
     first_h1 = next((t for lvl, _, t in toc if lvl == 1), None)
     if first_h1:
-        needle = re.sub(r"\s+", " ", strip_markdown_plain(first_h1)).lower()
+        needle = _normalize_pdf_text(strip_markdown_plain(first_h1))
         for pno, txt in page_texts[1:]:
             if "table of contents" not in txt and needle in txt:
                 start_page = pno
@@ -908,17 +1091,24 @@ def locate_toc_pages(pdf_path, toc):
     page_map = {}
     search_cursor = start_page
     for _, sid, title in toc:
-        needle = re.sub(r"\s+", " ", strip_markdown_plain(title)).lower()
+        plain = strip_markdown_plain(title)
+        needles = [_normalize_pdf_text(plain)]
+        # Themes with badge pills (e.g. executive-dark) hide trailing "(Critical)" in the <h3>
+        m_sev = FINDING_TRAILING_SEV_RE.match(plain)
+        if m_sev:
+            stripped_sev = _normalize_pdf_text(m_sev.group(1))
+            if stripped_sev and stripped_sev not in needles:
+                needles.append(stripped_sev)
         found = None
         for pno, txt in page_texts:
             if pno < search_cursor:
                 continue
-            if needle in txt:
+            if any(n in txt for n in needles):
                 found = pno
                 break
         if found is None:
             for pno, txt in page_texts:
-                if pno >= start_page and needle in txt:
+                if pno >= start_page and any(n in txt for n in needles):
                     found = pno
                     break
         if found is not None:
@@ -1025,7 +1215,9 @@ def main():
         overrides.append(f"  --primary-color: {meta['primary_color']};")
     if meta.get("accent_color"):
         overrides.append(f"  --accent-color: {meta['accent_color']};")
-        overrides.append(f"  --accent-soft: {meta['accent_color']};")
+        soft_accent = lighten_hex_color(meta["accent_color"], ratio=0.58)
+        if soft_accent:
+            overrides.append(f"  --accent-soft: {soft_accent};")
     client_css = (meta.get("client") or "Security Assessment").replace('"', "'")
     class_css = (meta.get("classification") or "BUSINESS CONFIDENTIAL").replace('"', "'")
     title_css = (meta.get("report_title") or "Security Assessment Findings Report").replace('"', "'")

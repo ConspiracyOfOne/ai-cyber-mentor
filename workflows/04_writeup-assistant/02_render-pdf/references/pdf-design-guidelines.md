@@ -15,7 +15,7 @@ A commercial pentest report serves two distinct readers in one document:
 2. **Standalone Table of Contents:** Dedicated page (`break-after: page`), indented hierarchy (H1/H2/H3), dotted leaders, and right-aligned tabular page numbers (`font-variant-numeric: tabular-nums`).
 3. **Executive Summary:** Pair concise narrative prose (left ~62%) with an executive sidebar (right ~38%) highlighting total findings, severity breakdown pills, and auto-extracted top remediation actions (implemented in `executive-dark`).
 4. **Vulnerability Summary & Report Card:** Visual 5-tier KPI bar plus a clean summary table mapping every Finding ID to its severity and one-line fix.
-5. **Self-Contained Finding Cards:** Each technical finding uses a consistent container (severity-colored left accent bar, header with ID/title + solid severity pill, compact 2-column metadata grid including `CVSS Score`, `Severity Rationale`, `Test Boundary`, and `System`, followed by evidence and remediation).
+5. **Clean Finding Headers & Metadata:** Each technical finding starts with a severity-colored left accent bar on its title header (Critical red, High orange, Medium amber, Low green, Informational blue), a single clean severity indicator (no duplicate `(Critical)` + `[CRITICAL]` redundancy), a compact 2-column metadata grid including `CVSS Score`, `Severity Rationale`, `Test Boundary`, `System`, and hyperlinked `References`, followed by combined-terminal evidence and remediation.
 
 ---
 
@@ -65,16 +65,18 @@ Poor pagination ruins otherwise strong technical reports. Apply these rules to e
    - Headings: `break-after: avoid; page-break-after: avoid;`
    - Tables: `page-break-inside: auto;`, `thead { display: table-header-group; }` (repeats header row across page breaks), `tr { break-inside: avoid; }`.
    - Paragraphs & list items: `orphans: 3; widows: 3;`.
-3. **Smart Long-Block Splitting (Avoid Giant Half-Page Voids):**
-   - Keep **short** elements atomic (`break-inside: avoid` on Finding headers, Finding metadata tables, KPI bars, short code blocks, and figures).
-   - Allow **long** Finding cards (`article.finding-card`) and **tall** terminal blocks (`> 20` lines, `.code-frame.tall`) to flow across pages (`break-inside: auto`) so Chromium/WeasyPrint never pushes an entire section onto the next page leaving massive empty voids.
+3. **Smart Section & Finding Pagination (Avoid Half-Empty Pages & Stranded Splits):**
+   - **Front-matter sections** (`Assessment Overview`, `Finding Severity Ratings`, `Scope`, `Executive Summary`, `Vulnerability Summary`, `Conclusion`) flow naturally inside `section.report-section { break-inside: avoid; }` containers so a section stays on the current page when it fits and moves intact to the next page when it doesn't (Cover and TOC remain standalone pages).
+   - **Technical Findings** starts on a fresh page with **Finding 1 directly beneath the section H1/H2** (never creating a blank divider page); subsequent findings (`Finding 2..N`) start on fresh pages.
+   - **Finding Subsections:** Wrap `Evidence / Steps to Reproduce` and `Remediation` in `break-inside: avoid` so the whole subsection moves to the next page if it does not fit beneath the metadata table, with per-step `.evidence-step { break-inside: avoid; }` fallback when an Evidence section spans more than one full page.
 4. **Constrained Images & Captions:**
    - Cap image heights (`max-height: 4.5in` to `5.2in`; `max-width: 100%`) so oversized screenshots cannot trigger Chromium print-shrink bugs or break full-bleed cover geometry.
    - Keep captions attached to their images (`figcaption, p > em:only-child { break-before: avoid; }`).
-5. **Safe Text Wrapping:**
-   - Apply `white-space: pre-wrap; word-break: break-word;` on `<pre>` blocks and `overflow-wrap: anywhere;` on table cells so long URLs, JWTs, NTLM hashes, and base64 payloads never clip past the right page margin.
-6. **Never Shrink Typography to Fix Pagination:**
-   - If a finding or table splits awkwardly, tighten the prose, trim noisy terminal lines (`--SNIP--`), or split an overly tall screenshot instead of shrinking body font sizes below `9.5pt`.
+5. **Safe Text Wrapping & Summary Table Widths:**
+   - Apply `white-space: pre-wrap; word-break: break-word;` on `<pre>` blocks and keep `thead th` plus `.sev-cell-*` cells `white-space: nowrap` (with sensible summary-table column widths) so `Severity` never breaks mid-word (`Sever` / `ity`), while long URLs, JWTs, and payloads still wrap safely inside body cells.
+6. **Combined Terminal Blocks & `<SNIP>` Truncation (Never Shrink Typography):**
+   - Place each command (`$ <command>`) and its output in **one combined fenced code block** so command and output never separate across pages.
+   - If a finding or table splits awkwardly, tighten prose, trim noisy terminal lines with `<SNIP>` on its own line, or split an overly tall screenshot instead of shrinking body font sizes below `9.5pt`.
 
 ---
 
@@ -85,6 +87,6 @@ Inspect the rendered PDF (and the 4-column QA contact sheet in `qa/<stem>-contac
 - [ ] **Cover page:** Fills page 1 cleanly with zero overflow onto a blank page 2; title, client, metadata, and classification are crisp and legible.
 - [ ] **TOC:** Every section and finding appears with accurate hierarchy (and verified page numbers when WeasyPrint or `pypdf` 2-pass resolution ran).
 - [ ] **Executive Summary & KPI Bar:** Finding counts match the Technical Findings section exactly; top recommendations sidebar (in `executive-dark`) is concise and actionable.
-- [ ] **Tables & Wrapping:** Zero clipped URLs, payloads, or overflowing cells; multi-page tables repeat their `<thead>` cleanly.
-- [ ] **Evidence & Code Frames:** Every screenshot is sharp, properly redacted, captioned, and within page margins; terminal captures wrap cleanly without horizontal clipping.
-- [ ] **Pagination Hygiene:** Zero stranded headings at page bottoms, zero giant awkward white gaps, and clean running headers/footers on every content page.
+- [ ] **Tables & Wrapping:** Zero clipped URLs, payloads, or mid-word column header wraps (e.g., `Severity` stays on one line); multi-page tables repeat their `<thead>` cleanly.
+- [ ] **Evidence, Links & Code Frames:** Every screenshot is sharp, properly redacted (Obfuscation Gate passed), captioned, and within page margins; commands and outputs share a single terminal block using `<SNIP>` for omitted output; finding references are visibly underlined clickable links; every finding title carries a severity-colored left bar.
+- [ ] **Pagination Hygiene:** Zero blank divider pages (Finding 1 appears immediately beneath `# Technical Findings`), zero stranded headings or orphaned `Evidence` splits at page bottoms, and clean running headers/footers on every content page.

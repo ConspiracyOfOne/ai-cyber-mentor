@@ -99,13 +99,13 @@ body {
   text-align: right;
 }
 
-h1, h2, h3, h4 { font-family: var(--font-sans); color: var(--primary-color); page-break-after: avoid; break-after: avoid; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-sans); color: var(--primary-color); page-break-after: avoid; break-after: avoid; }
 h1 { font-size: 15.5pt; border-bottom: 1.5px solid var(--primary-color); padding-bottom: 0.2rem; margin: 1.4rem 0 0.7rem 0; }
 h1.section-break { page-break-before: always; break-before: page; }
 h2 { font-size: 12.5pt; margin: 1.1rem 0 0.45rem 0; }
 h3 { font-size: 11pt; margin: 0.95rem 0 0.4rem 0; }
-h3.finding-heading { page-break-before: always; break-before: page; font-size: 12pt; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem; }
-h4 { font-size: 10pt; margin: 0.85rem 0 0.3rem 0; }
+h3.finding-heading { page-break-before: auto; break-before: auto; font-size: 12pt; border-left: 4px solid var(--finding-sev-color, var(--primary-color)); padding-left: 0.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem; }
+h4, h5, h6 { font-size: 10pt; margin: 0.85rem 0 0.3rem 0; }
 
 p { margin: 0.4rem 0 0.65rem 0; orphans: 3; widows: 3; }
 ul, ol { margin: 0.35rem 0 0.7rem 1.35rem; padding: 0; }
@@ -127,7 +127,8 @@ table { width: 100%; border-collapse: collapse; margin: 0.65rem 0 1rem 0; font-f
 thead { display: table-header-group; }
 tr { page-break-inside: avoid; break-inside: avoid; }
 th, td { border: 1px solid var(--border-color); padding: 0.42rem 0.55rem; vertical-align: top; overflow-wrap: anywhere; }
-thead th { background: #f3f4f6; color: var(--primary-color); font-weight: 700; border-bottom: 1.5px solid var(--primary-color); }
+thead th { background: #f3f4f6; color: var(--primary-color); font-weight: 700; border-bottom: 1.5px solid var(--primary-color); white-space: nowrap; overflow-wrap: normal; }
+td[class^="sev-cell-"] { white-space: nowrap; overflow-wrap: normal; }
 
 table.finding-meta-table { page-break-inside: avoid; break-inside: avoid; }
 table.finding-meta-table thead { display: none; }
