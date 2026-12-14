@@ -11,22 +11,24 @@ default_page_size: letter            # letter | a4
 > Copy this file to `setup/profile.md` and customize it. `setup/profile.md` is gitignored.
 
 ## Obsidian / Notes Paths
-- **Vault Root:** `/path/to/your/ObsidianVault` (or `..` if dropped inside a vault, or `none` for local staging only)
-- **Methodologies Folder:** `00 - METHODOLOGIES`
-- **Cheat Sheets Base Folder:** `01 - CHEAT SHEETS` (or phase folders like `02 - INFORMATION GATHERING`, `03 - EXPLOITATION`)
-- **Write Mode:** `stage-then-approve` (always draft in workflow `output/` first; write to vault only after human approval)
+- **Vault Root:** `user_files` (path to your Obsidian vault, `..` if dropped inside a vault, or leave blank/`user_files` to use gitignored `user_files/` in the workspace root)
+- **Labs Folder:** `labs` (resolved under `Vault Root`; defaults to `user_files/labs` when `Vault Root` is blank)
+- **Drafts Folder:** `drafts` (resolved under `Vault Root`; stores staged outputs under `01_draft/`, `02_render-pdf/`, `methodologies/`, `cheatsheets/`, and `skills/`)
+- **Methodologies Folder:** `methodologies` (e.g., `00 - METHODOLOGIES` in Obsidian; resolved under `Vault Root`)
+- **Cheat Sheets Base Folder:** `cheatsheets` (e.g., `01 - CHEAT SHEETS` or phase folders in Obsidian; resolved under `Vault Root`)
+- **Write Mode:** `stage-then-approve` (always stage in `<Vault Root>/<Drafts Folder>/` first; write to final vault folders only after human approval)
 
 ## Blog, Write-up & Report Paths
-- **Blog Posts Folder:** `none` (or `/path/to/blog/_posts` or `/path/to/writeups`)
+- **Blog Posts Folder:** `` (optional; leave blank to default to `<Vault Root>/blogs`)
 - **Blog Posts Subfolders:** `by-platform` (`by-platform` | `flat` | custom)
-- **Blog Assets Folder:** `none` (or `/path/to/blog/assets/ctf` or `/path/to/writeups/assets`)
+- **Blog Assets Folder:** `` (optional; leave blank to default to `<Vault Root>/blogs/assets`)
 - **Blog Framework:** `standard-markdown` (or `jekyll-chirpy`, `hugo`, `astro`)
-- **Reports Folder:** `none` (or `/path/to/reports` for final `.md`/`.html`/`.pdf` pentest reports)
+- **Reports Folder:** `` (optional; leave blank to default to `<Vault Root>/reports`)
 - **Reports Organization:** `per-target-folder` (`per-target-folder` (`<slug>/`) | `by-platform` | `flat`)
 - **Report Filename Pattern:** `<Target> - Findings Report.pdf`
 - **Obsidian Write-ups Copy Folder:** `none` (optional secondary vault copy folder)
 - **Obsidian Reports Copy Folder:** `none` (optional secondary vault copy folder)
-- **Write-up / Report Write Mode:** `stage-then-approve` (always stage drafts and rendered files in workflow `output/` first; copy to blog, report, or vault folders only after human approval)
+- **Write-up / Report Write Mode:** `stage-then-approve` (always stage drafts in `<Vault Root>/<Drafts Folder>/01_draft/` and rendered files in `<Vault Root>/<Drafts Folder>/02_render-pdf/` first; publish to final blog, report, or vault folders only after human approval)
 - **Default Deliverable Mode:** `paired` (`paired` | `walkthrough-only` | `standalone-report`)
 
 ## Learning & Certification Focus

@@ -1,11 +1,12 @@
 # Setup Guide - ai-cyber-mentor
 
-Configure your personal Obsidian vault paths, coaching defaults, report branding, and writing voice once. `setup/profile.md`, `setup/my-voice.md`, `setup/custom-sources.md`, `setup/installed-skills.md`, and `setup/report-themes/` are **gitignored**, so this repository stays clean and safe to publish or update via Git.
+Configure your personal Obsidian vault paths, coaching defaults, report branding, and writing voice once. `setup/profile.md`, `setup/my-voice.md`, `setup/custom-sources.md`, `setup/installed-skills.md`, `setup/report-themes/`, and the default `user_files/` folder are **gitignored**, so this repository stays clean and safe to publish or update via Git.
 
 ## Installation Modes
 
-1. **Standalone Repo (Recommended):** Clone `ai-cyber-mentor` anywhere (e.g., `~/Projects/ai-cyber-mentor`) and point `setup/profile.md` at your existing Obsidian vault path.
-2. **Drop-In Vault Subfolder:** Clone `ai-cyber-mentor` inside your Obsidian vault (e.g., `MyVault/_mentor/`) and set `vault_root: ..` in `setup/profile.md`.
+1. **Standalone Repo with External Vault (Recommended):** Clone `ai-cyber-mentor` anywhere (e.g., `~/Projects/ai-cyber-mentor`) and point `Vault Root` in `setup/profile.md` at your existing Obsidian vault path. All drafts (`<Vault Root>/drafts/{01_draft,02_render-pdf,...}`) and lab records (`<Vault Root>/labs/`) live inside your vault, leaving the repo completely clean.
+2. **Standalone Repo without External Vault (Zero-Config Default):** Leave `Vault Root` blank (or set `user_files`) during onboarding. All user-generated files (`labs/`, `drafts/`, `methodologies/`, `cheatsheets/`, `blogs/`, `reports/`) are stored inside gitignored `user_files/` at the workspace root.
+3. **Drop-In Vault Subfolder:** Clone `ai-cyber-mentor` inside your Obsidian vault (e.g., `MyVault/_mentor/`) and set `Vault Root: ..` in `setup/profile.md`.
 
 ## Option 1: AI-Assisted Setup (Recommended)
 
@@ -21,7 +22,7 @@ Read AGENTS.md and setup/questionnaire.md. Interview me through the setup questi
    - `setup/profile.example.md` -> `setup/profile.md`
    - `setup/my-voice.example.md` -> `setup/my-voice.md`
 2. Open `setup/profile.md` and fill in:
-   - Your **Obsidian vault root** and folders for **Methodologies** and **Cheat Sheets**
+   - Your **Obsidian vault root** (leave blank or set `user_files` to use gitignored `user_files/` at the repo root) and folders for **Labs**, **Drafts**, **Methodologies**, and **Cheat Sheets**
    - `link_style`: `obsidian` (`[[Note Name]]`) or `markdown` (`[Note Name]({relative/path}.md)`)
    - Your optional **blog and report delivery folders** (`Blog Posts Folder`, `Blog Posts Subfolders`, `Blog Assets Folder`, `Blog Framework`, `Reports Folder`, `Reports Organization`, `Report Filename Pattern`, and optional Obsidian copy folders; all `stage-then-approve`)
    - Your **default coaching mode** (`guided`, `exam-prep`, or `pair`) and active **cert track**

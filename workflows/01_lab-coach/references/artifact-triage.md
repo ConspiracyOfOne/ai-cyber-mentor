@@ -1,6 +1,6 @@
 # Artifact Triage Guide (Lab Coach)
 
-Use this checklist whenever the learner shares terminal output, scan files, HTTP captures, BloodHound graphs, error messages, or screenshots from `labs/<lab-slug>/artifacts/`.
+Use this checklist whenever the learner shares terminal output, scan files, HTTP captures, BloodHound graphs, error messages, or screenshots from `<vault_root>/<labs_folder>/<lab-slug>/artifacts/` (default: `user_files/labs/<lab-slug>/artifacts/`).
 
 ## 1. Extract High-Signal Facts First
 Before suggesting any next step, summarize 3–5 concrete signals observed in the artifact:

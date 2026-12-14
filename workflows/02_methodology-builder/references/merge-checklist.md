@@ -9,7 +9,7 @@ Follow these rules whenever modifying an existing Obsidian methodology note:
    - When `link_style: obsidian`, format links as `[[Note Name]]` (or `[[Folder/Note Name#Heading|Alias]]` when referencing a specific section).
    - When `link_style: markdown`, format links as relative paths `[Note Name]({../path/to/note}.md)`.
    - Check whether linked cheat sheets exist in the configured vault; list missing ones under **Suggested Follow-Up for `03_cheatsheet-builder`**.
-5. **Verify Register B & Lint Before Approval:** Confirm new/edited checklist steps follow **Register B (ASD-STE100)** from `../../../_shared/anti-slop-guide.md` (<=20-word imperative steps, zero em-dashes or AI filler) and pass `python -I _tools/check_writing.py workflows/02_methodology-builder/output/<methodology-slug>.md --mode reference`.
+5. **Verify Register B & Lint Before Approval:** Confirm new/edited checklist steps follow **Register B (ASD-STE100)** from `../../../_shared/anti-slop-guide.md` (<=20-word imperative steps, zero em-dashes or AI filler) and pass `python -I _tools/check_writing.py <drafts_dir>/methodologies/<methodology-slug>.md --mode reference`.
 6. **Present a Clean Diff Summary:** Before asking for vault write approval, list:
    - Sections added / modified
    - New `IF -> THEN` rules added

@@ -6,11 +6,9 @@ setup/installed-skills.md
 setup/report-themes/*
 !setup/report-themes/.gitkeep
 
-# Active lab records & staged workflow outputs (product artifacts)
-labs/*
-!labs/.gitkeep
-workflows/**/output/*
-!workflows/**/output/.gitkeep
+# User-owned default Vault Root (labs, drafts, methodologies, cheat sheets, blogs, reports)
+user_files/*
+!user_files/.gitkeep
 
 # OS & Python artifacts
 __pycache__/

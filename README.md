@@ -23,22 +23,22 @@ Designed to work with any CLI AI coding agent (**Claude Code, OpenAI Codex CLI, 
 Each workflow runs independently or as part of a continuous lab-to-playbook learning loop. Agents load only `AGENTS.md`, the active workflow's `CONTEXT.md`, and its declared inputs.
 
 ```text
-labs/<slug>/ (01_lab-coach: Guided | Exam-Prep | Pair)
-   ├──> debrief.md proposes TTPs   ──> 02_methodology-builder ──> [Lint + Approve] ──> Obsidian Vault
-   ├──> debrief.md proposes cmds   ──> 03_cheatsheet-builder  ──> [Lint + Approve] ──> Obsidian Vault
+<Vault Root>/labs/<slug>/ (01_lab-coach: Guided | Exam-Prep | Pair)
+   ├──> debrief.md proposes TTPs   ──> 02_methodology-builder ──> [Draft + Approve] ──> Vault Methodologies
+   ├──> debrief.md proposes cmds   ──> 03_cheatsheet-builder  ──> [Draft + Approve] ──> Vault Cheat Sheets
    └──> notes + artifacts/         ──> 04_writeup-assistant
-                                          ├── Stage 1 (01_draft)      ──> Walkthrough + Pentest Report (.md)
-                                          └── Stage 2 (02_render-pdf) ──> Styled HTML + PDF + QA Sheet
+                                          ├── Stage 1 (drafts/01_draft)      ──> Walkthrough + Pentest Report (.md)
+                                          └── Stage 2 (drafts/02_render-pdf) ──> Styled HTML + PDF + QA Sheet
 ```
 
 | Folder | What It Holds |
 |---|---|
-| `workflows/` | Five modular ICM capabilities (`01` to `05`); `01_lab-coach` writes active records to `labs/`, and `04_writeup-assistant` splits into `01_draft` and `02_render-pdf` |
+| `workflows/` | Five modular ICM capabilities (`01` to `05`); all staged drafts and lab records write under `<Vault Root>` (default: gitignored `user_files/`), and `04_writeup-assistant` splits into `01_draft` and `02_render-pdf` |
 | `_shared/` | Stable factory rules: scope/guardrails, coaching modes, formatting standards, anti-slop guide, reputable research sources, cert tracks, and skill routing |
 | `_templates/` | Copyable stamps for labs, capabilities, methodologies, cheat sheets, walkthroughs, pentest reports, and 4 built-in PDF CSS themes |
 | `_tools/` | Zero-dependency Python 3 utilities (`links.py`, `index.py`, `check_writing.py`, `render_report.py`) |
 | `setup/` | Onboarding guide, questionnaire, example configs, plus gitignored `profile.md`, `my-voice.md`, `custom-sources.md`, `installed-skills.md`, and `report-themes/` |
-| `labs/` | Local gitignored lab record library (one stamped folder per lab, indexed by `_tools/index.py`) |
+| `user_files/` | Default gitignored `<Vault Root>` when no external vault is set (stores `labs/`, `drafts/`, `methodologies/`, `cheatsheets/`, `blogs/`, `reports/` so the repo stays clean for Git updates) |
 
 ---
 
@@ -91,7 +91,7 @@ All scripts in `_tools/` run on **Python 3 standard library only** out of the bo
 | Script | Purpose | Common Invocation & Key Flags |
 |---|---|---|
 | `_tools/links.py` | Validates all relative Markdown links, `@imports`, and workflow `## Inputs` | `python -I _tools/links.py` |
-| `_tools/index.py` | Rebuilds `labs/_index.md` (or any folder index) from frontmatter | `python -I _tools/index.py labs` |
+| `_tools/index.py` | Rebuilds `<labs_dir>/_index.md` (or any folder index) from frontmatter | `python -I _tools/index.py user_files/labs` |
 | `_tools/check_writing.py` | Audits drafts for AI slop, em-dashes, placeholders, speculative report wording, unredacted flags, ASD-STE100 length, Command Breakdown IP/username drift, and `reputable-sources.md` domains | `python -I _tools/check_writing.py <file.md> [--mode walkthrough\|report\|reference] [--strict] [--target-ip <IP>] [--sources <path>]` (auto-detects mode from frontmatter/filename; supports multiple files) |
 | `_tools/render_report.py` | Renders `pentest-report.md` to standalone HTML, auto-exports PDF via WeasyPrint or headless Edge/Chrome, and supports optional TOC resolution & QA grids | `python _tools/render_report.py <report.md> [--theme NAME] [--out DIR] [--html-only] [--qa] [--no-qa]` or `python _tools/render_report.py --list-themes` |
 
@@ -105,7 +105,7 @@ pip install -r requirements-optional.txt
 ```
 
 - **`pypdf`:** Enables automatic 2 to 3 pass Table of Contents page-number resolution when rendering via headless Edge/Chrome.
-- **`pymupdf` + `pillow`:** Generates a 4-column visual QA page overview (`output/qa/<report-stem>-contact-sheet.png`) automatically after PDF export (suppress with `--no-qa`, or request explicitly with `--qa`).
+- **`pymupdf` + `pillow`:** Generates a 4-column visual QA page overview (`qa/<report-stem>-contact-sheet.png` inside the `--out` directory) automatically after PDF export (suppress with `--no-qa`, or request explicitly with `--qa`).
 
 ---
 
@@ -157,32 +157,32 @@ Read AGENTS.md and setup/README.md, then run setup/questionnaire.md with me one 
 
 ### Agent Prompts
 - **Start a lab:** *"Start a new lab record for `htb-example` (HTB CPTS track, Guided mode) using `workflows/01_lab-coach/CONTEXT.md`."*
-- **Get coaching mid-lab:** Drop raw scans/screenshots in `labs/htb-example/artifacts/` and say *"Review `labs/htb-example/artifacts/nmap.txt` and guide my next steps."*
+- **Get coaching mid-lab:** Drop raw scans/screenshots in `<Vault Root>/labs/htb-example/artifacts/` (default: `user_files/labs/htb-example/artifacts/`) and say *"Review my `nmap.txt` artifact and guide my next steps."*
 - **Build a methodology:** *"Use `02_methodology-builder` to create a Linux Privilege Escalation methodology from my lab debrief."*
 - **Build a cheat sheet:** *"Use `03_cheatsheet-builder` to create a Ligolo-ng pivoting cheat sheet and link it to my Active Directory methodology."*
 - **Extract your blog voice:** *"Run `workflows/04_writeup-assistant/references/style-extractor.md` on these 4 blog posts to build my `setup/my-voice.md`."*
-- **Create a paired walkthrough + styled PDF report:** *"Use `04_writeup-assistant` on `labs/htb-example/` with the `executive-dark` PDF theme."*
-- **Create a standalone exam report:** *"Use `04_writeup-assistant` in Standalone Exam Report mode on `labs/cpts-mock/` with `executive-modern`."*
+- **Create a paired walkthrough + styled PDF report:** *"Use `04_writeup-assistant` on `<Vault Root>/labs/htb-example/` with the `executive-dark` PDF theme."*
+- **Create a standalone exam report:** *"Use `04_writeup-assistant` in Standalone Exam Report mode on `<Vault Root>/labs/cpts-mock/` with `executive-modern`."*
 - **Create a custom PDF theme:** *"Use `02_render-pdf` and `pdf-design-guidelines.md` to create a custom theme in `setup/report-themes/my-brand/style.css`."*
 - **Find and audit a skill:** *"Use `05_skill-finder` to find and audit skills for Active Directory or web API testing."*
 
 ### Direct CLI Commands
 ```bash
 # Audit a walkthrough draft for AI slop, blocked/unlisted sources, and Command Breakdown IP drift
-python -I _tools/check_writing.py workflows/04_writeup-assistant/01_draft/output/lab-walkthrough.md --mode walkthrough --target-ip 10.10.11.42
+python -I _tools/check_writing.py user_files/drafts/01_draft/lab-walkthrough.md --mode walkthrough --target-ip 10.10.11.42
 
 # Audit a commercial pentest report strictly (treat warnings as failures)
-python -I _tools/check_writing.py workflows/04_writeup-assistant/01_draft/output/lab-pentest-report.md --mode report --strict
+python -I _tools/check_writing.py user_files/drafts/01_draft/lab-pentest-report.md --mode report --strict
 
 # Render a pentest report with executive-dark and generate a 4-column visual QA contact sheet
-python _tools/render_report.py workflows/04_writeup-assistant/01_draft/output/lab-pentest-report.md --theme executive-dark --qa --out workflows/04_writeup-assistant/02_render-pdf/output
+python _tools/render_report.py user_files/drafts/01_draft/lab-pentest-report.md --theme executive-dark --qa --out user_files/drafts/02_render-pdf
 
 # List all built-in and custom PDF themes
 python _tools/render_report.py --list-themes
 
 # Validate workspace links and rebuild the lab index
 python -I _tools/links.py
-python -I _tools/index.py labs
+python -I _tools/index.py user_files/labs
 ```
 
 ---

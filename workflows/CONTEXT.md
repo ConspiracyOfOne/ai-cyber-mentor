@@ -4,7 +4,7 @@ Each numbered folder below is an independent ICM capability sharing the `_shared
 
 | Workflow | One Job | Primary Outputs |
 |---|---|---|
-| [01_lab-coach](01_lab-coach/CONTEXT.md) | Guide authorized lab work (Guided / Exam-Prep / Pair) and produce a structured post-lab debrief | `labs/<slug>/notes.md`, `labs/<slug>/debrief.md` |
+| [01_lab-coach](01_lab-coach/CONTEXT.md) | Guide authorized lab work (Guided / Exam-Prep / Pair) and produce a structured post-lab debrief | `<vault_root>/<labs_folder>/<slug>/notes.md`, `debrief.md` |
 | [02_methodology-builder](02_methodology-builder/CONTEXT.md) | Create or update checklist-driven methodology notes (Register B anti-slop lint + safe vault sync) | Staged & linted methodology `.md` + diff -> approved vault note |
 | [03_cheatsheet-builder](03_cheatsheet-builder/CONTEXT.md) | Create or update exam-fast cheat sheets (Register B anti-slop lint + safe vault sync) | Staged & linted cheat sheet `.md` + diff -> approved vault note |
 | [04_writeup-assistant](04_writeup-assistant/CONTEXT.md) | Convert lab notes/artifacts into an anti-slop Blog Walkthrough + Commercial Pentest Report + Styled PDF | `walkthrough.md`, `pentest-report.md`, `.html`, `.pdf`, `qa/<stem>-contact-sheet.png` |

@@ -6,12 +6,12 @@ An ICM (Interpretable Context Methodology) cybersecurity mentorship workspace fo
 
 | Folder | What it holds |
 |---|---|
-| `workflows/` | Five independent capability contracts (`01`–`05`); `01_lab-coach` writes to `labs/`, `04_writeup-assistant` splits into `01_draft` and `02_render-pdf` |
+| `workflows/` | Five independent capability contracts (`01`–`05`); all drafts and lab records write under `<Vault Root>` (default: gitignored `user_files/`), and `04_writeup-assistant` splits into `01_draft` and `02_render-pdf` |
 | `_shared/` | Stable factory rules: scope/guardrails, mentor modes, formatting standards, anti-slop guide, reputable sources, cert tracks, and skill routing |
 | `_templates/` | Copyable stamps for new labs, capabilities, methodologies, cheat sheets, write-ups, and PDF CSS themes |
 | `_tools/` | Optional zero-dependency Python 3 scripts (`links.py`, `index.py`, `check_writing.py`, `render_report.py`) |
 | `setup/` | Onboarding guide, questionnaire, example configs, and local gitignored `profile.md`, `my-voice.md`, `custom-sources.md`, `installed-skills.md`, and `report-themes/` |
-| `labs/` | Local gitignored record library (one stamped folder per lab, indexed by `_tools/index.py`) |
+| `user_files/` | Default gitignored `<Vault Root>` when no external vault is configured (holds `labs/`, `drafts/`, `methodologies/`, `cheatsheets/`, `blogs/`, `reports/` cleanly outside Git) |
 
 ## Route by task
 

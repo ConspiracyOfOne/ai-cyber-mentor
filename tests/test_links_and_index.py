@@ -29,9 +29,14 @@ class TestLinksAndIndex(unittest.TestCase):
             (ws / "_shared").mkdir()
             (ws / "_shared" / "ok.md").write_text("# OK\n", encoding="utf-8")
 
-            # Personal gitignored setup/my-voice.md with root-relative web path should be skipped
+            # Personal gitignored setup/my-voice.md and user_files/ drafts with root-relative web paths should be skipped
             (ws / "setup" / "my-voice.md").write_text(
                 "![Banner](/assets/writeups/demo/banner.png)\n",
+                encoding="utf-8",
+            )
+            (ws / "user_files" / "drafts" / "01_draft").mkdir(parents=True)
+            (ws / "user_files" / "drafts" / "01_draft" / "demo.md").write_text(
+                "![Missing](assets/not-in-repo.png)\n",
                 encoding="utf-8",
             )
             (ws / "workflows" / "01_demo" / "CONTEXT.md").write_text(

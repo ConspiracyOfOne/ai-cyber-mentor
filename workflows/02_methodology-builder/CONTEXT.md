@@ -3,7 +3,7 @@
 One job: create new checklist-driven methodology notes or cleanly update existing ones from a topic, lab debrief, or external write-up, staged for approval before writing to the user's Obsidian vault.
 
 ## Inputs
-- Working (this run): user topic, external write-up, or `labs/<lab-slug>/debrief.md`
+- Working (this run): user topic, external write-up, or `<vault_root>/<labs_folder>/<lab-slug>/debrief.md`
 - Local config (if present): `setup/profile.md` (fallback: `setup/profile.example.md`)
 - Existing vault note (when modifying): target file inside the Methodologies folder configured in `setup/profile.md`
 - Reference (every run): `../../_shared/guardrails-and-scope.md`
@@ -21,12 +21,12 @@ Do NOT load: raw lab logs in `artifacts/`, `04_writeup-assistant/` references, o
    - Organize by `# Phase` -> `## Technique` with bold `**Goal**:`, `**Prerequisites**:`, `**Resources**:`, checklist steps, optional `IF -> THEN` triggers, and `**Tools**:`.
    - Keep full CLI syntax out of the methodology and link to matching cheat sheet notes under `**Resources**`.
    - If a technique needs a new cheat sheet that does not exist yet, flag it explicitly at the bottom of the staging summary.
-3. **Stage & Lint Output:** Save the complete new/updated Markdown file in `output/<methodology-slug>.md`, run `python -I _tools/check_writing.py workflows/02_methodology-builder/output/<methodology-slug>.md --mode reference` (add `--strict` to escalate warnings), fix any defects, and present a concise summary of changes (what was added, merged, or linked).
+3. **Stage & Lint Output:** Resolve `<drafts_dir>` as `<vault_root>/<drafts_folder>/methodologies/` from `setup/profile.md` (defaulting `<vault_root>` to `user_files/` and `<drafts_folder>` to `drafts`). Save the complete new/updated Markdown file in `<drafts_dir>/<methodology-slug>.md`, run `python -I _tools/check_writing.py <drafts_dir>/<methodology-slug>.md --mode reference` (add `--strict` to escalate warnings), fix any defects, and present a concise summary of changes (what was added, merged, or linked).
 4. **Apply After Approval:** Only after the learner approves at the Check gate, write the staged file into the configured Obsidian vault path (preserving the exact filename).
 
 ## Outputs
-- `output/<methodology-slug>.md` (staged draft ready for review)
+- `<vault_root>/<drafts_folder>/methodologies/<methodology-slug>.md` (staged draft ready for review)
 - Approved file synced to `<vault_root>/<methodologies_folder>/<Methodology Name>.md` (only after check passes)
 
 ## Check
-The learner reviews the staged draft (and diff summary if modifying an existing note) in `output/` and confirms accuracy, link targets, and vault destination before any write outside this workspace occurs.
+The learner reviews the staged draft (and diff summary if modifying an existing note) in `<vault_root>/<drafts_folder>/methodologies/` and confirms accuracy, link targets, and vault destination before any write to the final methodology folder occurs.

@@ -17,7 +17,7 @@ try:
 except Exception:
     pass
 
-SKIP = {"node_modules", "_archive", "_templates", "raw", "labs"}
+SKIP = {"node_modules", "_archive", "_templates", "raw", "labs", "user_files"}
 SKIP_LOCAL_FILES = {
     "setup/profile.md",
     "setup/my-voice.md",

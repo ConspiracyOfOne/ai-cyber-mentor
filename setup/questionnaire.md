@@ -3,9 +3,9 @@
 Use this questionnaire during AI-assisted setup (or answer manually when filling `setup/profile.md` and `setup/my-voice.md`).
 
 ## 1. Vault & Note Integration
-1. Where is your Obsidian vault (or Markdown notes folder) located on disk? (Or type `none` to stage everything locally in `workflows/*/output/`.)
-2. Which subfolder holds your **Methodologies** (e.g., `00 - METHODOLOGIES`)?
-3. Which subfolder(s) hold your **Cheat Sheets** (e.g., `02 - INFORMATION GATHERING`, `Cheat Sheets/`, or categorized by pentest phase)?
+1. Where is your Obsidian vault (or Markdown notes folder) located on disk? (Leave blank or type `none` to default `Vault Root` to gitignored `user_files/` at the workspace root, which will store all personal `labs/`, `drafts/`, `methodologies/`, `cheatsheets/`, `blogs/`, and `reports/` cleanly outside Git.)
+2. Which subfolder under `Vault Root` should hold **Labs** (default: `labs`) and staged **Drafts** (default: `drafts`, with `01_draft/`, `02_render-pdf/`, `methodologies/`, `cheatsheets/`, `skills/`)?
+3. Which subfolder holds your **Methodologies** (default: `methodologies`, or e.g. `00 - METHODOLOGIES`) and **Cheat Sheets** (default: `cheatsheets`, or e.g. `01 - CHEAT SHEETS` / phase folders)?
 4. Which link format should generated vault notes use: `obsidian` (`[[Note Name]]`) or `markdown` (`[Note Name]({path}.md)`)?
 
 ## 2. Learning Goals & Coaching Preferences
@@ -15,8 +15,8 @@ Use this questionnaire during AI-assisted setup (or answer manually when filling
 
 ## 3. Blog, Delivery Paths, Sources & Commercial Pentest Report Branding
 8. Do you publish walkthroughs to a blog (e.g., `standard-markdown`, `jekyll-chirpy`, `hugo`, `astro`)?
-   - Share your optional **Blog Posts Folder**, **Blog Posts Subfolders** (`by-platform` | `flat` | custom), and **Blog Assets Folder** (or `none` to stage locally only).
-   - Share your optional **Reports Folder**, **Reports Organization** (`per-target-folder` | `by-platform` | `flat`), **Report Filename Pattern** (e.g., `<Target> - Findings Report.pdf`), and any secondary **Obsidian Write-ups / Reports Copy Folders** (or `none`). All external copies stay `stage-then-approve`.
+   - Share your optional **Blog Posts Folder**, **Blog Posts Subfolders** (`by-platform` | `flat` | custom), and **Blog Assets Folder** (leave blank to default to `<Vault Root>/blogs` and `<Vault Root>/blogs/assets`).
+   - Share your optional **Reports Folder** (leave blank to default to `<Vault Root>/reports`), **Reports Organization** (`per-target-folder` | `by-platform` | `flat`), **Report Filename Pattern** (e.g., `<Target> - Findings Report.pdf`), and any secondary **Obsidian Write-ups / Reports Copy Folders** (or `none`). All external copies stay `stage-then-approve`.
    - If you have 3 to 6 existing posts on disk, share their folder path so the agent can extract your voice into `setup/my-voice.md` via [`workflows/04_writeup-assistant/references/style-extractor.md`](../workflows/04_writeup-assistant/references/style-extractor.md).
 9. What branding and PDF defaults should appear on your Commercial Pentest Reports?
    - Assessor / Company Name & Short Acronym
@@ -33,7 +33,7 @@ Use this questionnaire during AI-assisted setup (or answer manually when filling
 
 ## Output Contract
 Once answered:
-- Write answers into gitignored `setup/profile.md` (copied from `setup/profile.example.md`).
+- Write answers into gitignored `setup/profile.md` (copied from `setup/profile.example.md`). If the user left `Vault Root` blank or entered `none`, set `Vault Root` to `user_files` (gitignored workspace default).
 - Write writing voice into gitignored `setup/my-voice.md` (copied from `setup/my-voice.example.md` or extracted from the user's sample posts).
 - *(Optional)* Copy `setup/custom-sources.example.md` -> `setup/custom-sources.md` and `setup/installed-skills.example.md` -> `setup/installed-skills.md` if customizing domains or external skills.
 - Run `python -I _tools/links.py` to confirm workspace integrity.

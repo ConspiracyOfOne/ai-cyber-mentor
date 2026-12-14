@@ -42,7 +42,8 @@ image:
 - Show a clean, copy-pasteable command block first (language-tagged: `bash`, `powershell`, `http`, `sql`).
 - On the **first use** of any offensive/enumeration tool (and on each new distinct subcommand/protocol such as `nxc smb` vs. `nxc ldap`), place a plain-text `Command Breakdown:` right below the command, starting with the tool binary as bullet #1 through every flag and target.
 - Skip breakdowns for routine shell commands (`cd`, `ls`, `tee /etc/hosts`, `nc -nvlp`, basic `git`) and repeat invocations of the same tool + subcommand.
-- Trim long outputs with `--SNIP--` and mask flags, hashes, and tokens cleanly (`[REDACTED]`).
+- In pentest reports (and when displaying command + output together), keep the command (`$ <command>`) and its output in the **same fenced code block** rather than splitting them into separate blocks.
+- Trim omitted top, middle, or bottom lines with `<SNIP>` on its own line and mask flags, hashes, and tokens cleanly (`[REDACTED]`).
 - Caption every screenshot directly underneath (`_Tool - What it proves_` or `*Figure N: Tool - What it proves*`).
 
 ## Concept & Vulnerability Explanations
