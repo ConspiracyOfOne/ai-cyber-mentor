@@ -27,7 +27,7 @@
 
 @page {
   size: letter;
-  margin: 0.8in 0.75in 0.9in 0.75in;
+  margin: 0.72in 0.7in 0.78in 0.7in;
   @bottom-left {
     content: var(--footer-client, "Security Assessment") "  |  " var(--footer-classification, "CONFIDENTIAL");
     font-family: var(--font-body);
@@ -51,8 +51,8 @@
 
 body {
   font-family: var(--font-body);
-  font-size: 10pt;
-  line-height: 1.55;
+  font-size: 9.8pt;
+  line-height: 1.5;
   color: var(--text-color);
   background: var(--surface-bg);
   margin: 0;
@@ -174,7 +174,7 @@ h3.finding-heading {
   padding-left: 0.65rem;
   margin-top: 0.5rem;
 }
-h4, h5, h6 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-text); margin: 1rem 0 0.35rem 0; page-break-after: avoid; break-after: avoid; }
+h4, h5, h6 { font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-text); margin: 0.72rem 0 0.28rem 0; page-break-after: avoid; break-after: avoid; }
 
 p { margin: 0.45rem 0 0.65rem 0; orphans: 3; widows: 3; }
 ul, ol { margin: 0.4rem 0 0.75rem 1.3rem; padding: 0; }
@@ -190,10 +190,10 @@ a {
 
 /* KPI Bar */
 .kpi-bar {
-  width: 100%;
+  width: calc(100% + 12px);
   border-collapse: separate;
   border-spacing: 6px;
-  margin: 0.8rem 0 1.2rem 0;
+  margin: 0.7rem -6px 1.1rem -6px;
   table-layout: fixed;
   page-break-inside: avoid;
 }
@@ -213,18 +213,19 @@ thead { display: table-header-group; }
 tr { page-break-inside: avoid; break-inside: avoid; }
 th, td { border: 1px solid var(--border-color); padding: 0.5rem 0.65rem; vertical-align: top; overflow-wrap: anywhere; }
 thead th { background: var(--primary-color); color: #ffffff; font-weight: 600; text-align: left; white-space: nowrap; overflow-wrap: normal; }
-td[class^="sev-cell-"] { white-space: nowrap; overflow-wrap: normal; }
+td[class^="sev-cell-"] { white-space: nowrap; overflow-wrap: normal; vertical-align: middle; }
 tbody tr:nth-child(even) { background: #f8fafc; }
 
-table.finding-meta-table { page-break-inside: avoid; }
+table.finding-meta-table { margin: 0.45rem 0 0.7rem 0; font-size: 9pt; page-break-inside: avoid; break-inside: avoid; }
 table.finding-meta-table thead { display: none; }
+table.finding-meta-table td { padding: 0.35rem 0.55rem; }
 table.finding-meta-table td:first-child {
   width: 19%;
   background: var(--meta-label-bg) !important;
   color: var(--primary-color);
   font-weight: 700;
   text-transform: uppercase;
-  font-size: 8.4pt;
+  font-size: 8pt;
   letter-spacing: 0.04em;
 }
 table.finding-meta-table td:last-child { width: 81%; background: #ffffff !important; }
@@ -232,10 +233,10 @@ table.finding-meta-table td:last-child { width: 81%; background: #ffffff !import
 /* Code */
 code {
   font-family: var(--font-mono);
-  font-size: 8.8pt;
+  font-size: 8.6pt;
   background: #f1f5f9;
   color: #0f172a;
-  padding: 0.1rem 0.3rem;
+  padding: 0.08rem 0.28rem;
   border-radius: 4px;
 }
 
@@ -243,12 +244,13 @@ pre {
   background: var(--code-bg);
   color: var(--code-fg);
   border-radius: 6px;
-  padding: 0.75rem 0.9rem;
+  padding: 0.6rem 0.75rem;
   white-space: pre-wrap;
-  word-break: break-word;
-  font-size: 8.5pt;
-  line-height: 1.45;
-  margin: 0.65rem 0 0.95rem 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-size: 7.8pt;
+  line-height: 1.4;
+  margin: 0.45rem 0 0.65rem 0;
   page-break-inside: avoid;
   break-inside: avoid;
 }

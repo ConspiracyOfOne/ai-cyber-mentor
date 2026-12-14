@@ -385,7 +385,7 @@ h4, h5, h6 {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted-text);
-  margin: 0.95rem 0 0.35rem 0;
+  margin: 0.72rem 0 0.3rem 0;
   page-break-after: avoid;
   break-after: avoid;
 }
@@ -612,6 +612,7 @@ thead th {
 td[class^="sev-cell-"] {
   white-space: nowrap;
   overflow-wrap: normal;
+  vertical-align: middle;
 }
 
 tbody tr:nth-child(even) {
@@ -707,8 +708,8 @@ tbody tr:nth-child(even) {
 
 .finding-card table.finding-meta-table td {
   border-color: var(--border-subtle);
-  font-size: 8.8pt;
-  padding: 0.42rem 0.6rem;
+  font-size: 8.7pt;
+  padding: 0.35rem 0.55rem;
 }
 
 .finding-card table.finding-meta-table td:first-child {
@@ -791,14 +792,15 @@ code {
 
 .code-frame pre {
   margin: 0;
-  padding: 0.7rem 0.85rem;
+  padding: 0.6rem 0.78rem;
   background: var(--code-bg);
   color: var(--code-fg);
   white-space: pre-wrap;
-  word-break: break-word;
+  word-break: normal;
+  overflow-wrap: break-word;
   font-family: var(--font-mono);
-  font-size: 8pt;
-  line-height: 1.44;
+  font-size: 7.8pt;
+  line-height: 1.4;
   border: none;
   border-radius: 0;
 }

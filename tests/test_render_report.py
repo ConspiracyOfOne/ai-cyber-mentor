@@ -153,10 +153,12 @@ class TestRenderReport(unittest.TestCase):
                 self.assertIn("<figure>", html_text)
                 self.assertIn('src="proof (1).png"', html_text)
                 self.assertIn("<figcaption>Figure 1: Proof of command execution.</figcaption>", html_text)
-                # Smart-fit sections wrap front-matter H1s; Technical Findings forces a section break
+                # Smart-fit sections wrap front-matter H1s; Technical Findings and Conclusion force page breaks
                 self.assertIn('<section class="report-section">', html_text)
                 self.assertIn('<section class="report-section section-technical-findings">', html_text)
+                self.assertIn('<section class="report-section section-page-break">', html_text)
                 self.assertIn('class="section-break">Technical Findings</h1>', html_text)
+                self.assertIn('class="section-break">Conclusion &amp; Next Steps</h1>', html_text)
                 # First finding stays attached to Technical Findings; subsequent findings break
                 self.assertIn('<article class="finding-card finding-first sev-critical">', html_text)
                 self.assertIn('<article class="finding-card finding-next sev-high">', html_text)

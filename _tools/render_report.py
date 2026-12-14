@@ -39,6 +39,8 @@ TALL_CODE_LINES = 20
 
 SECTION_BREAK_H1 = {
     "technical findings",
+    "conclusion",
+    "conclusion & next steps",
 }
 
 
@@ -114,6 +116,7 @@ BASE_COMPAT_CSS = """
 .finding-card.finding-next  { page-break-before: always; break-before: page; }
 .finding-card-header { display: block; }
 .report-section { page-break-inside: avoid; break-inside: avoid; }
+.report-section.section-page-break { page-break-before: always; break-before: page; page-break-inside: avoid; break-inside: avoid; }
 .report-section.section-flow { page-break-before: always; break-before: page; page-break-inside: auto; break-inside: auto; }
 .report-section.section-technical-findings { page-break-before: always; break-before: page; page-break-inside: auto; break-inside: auto; }
 .finding-subsection { page-break-inside: avoid; break-inside: avoid; }
@@ -122,7 +125,7 @@ BASE_COMPAT_CSS = """
 .list-lead { page-break-after: avoid; break-after: avoid; }
 .code-frame { margin: 0; }
 thead th { white-space: nowrap; overflow-wrap: normal; }
-td[class^="sev-cell-"] { white-space: nowrap; overflow-wrap: normal; min-width: 6rem; }
+td[class^="sev-cell-"] { white-space: nowrap; overflow-wrap: normal; min-width: 6rem; vertical-align: middle; }
 table.summary-table { table-layout: fixed; }
 table.summary-table col.col-finding { width: 34%; }
 table.summary-table col.col-severity { width: 15%; }
@@ -719,9 +722,10 @@ def markdown_to_html(body, base_dir, meta, counts, top_recs):
             if lvl == 1:
                 close_section()
                 findings_since_header = 0
-                is_tech = is_section_break_h1(title_raw)
-                if is_tech:
+                if low_title.startswith("technical findings"):
                     sec_cls = "report-section section-technical-findings"
+                elif is_section_break_h1(title_raw):
+                    sec_cls = "report-section section-page-break"
                 elif _estimate_section_is_tall(lines, i + 1):
                     sec_cls = "report-section section-flow"
                 else:
